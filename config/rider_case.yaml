@@ -1,0 +1,96 @@
+# =============================================================================
+# RIDER-LungCT main 3D patient case.
+#
+# PROVENANCE LEGEND (kept explicit throughout this project):
+#   real_anatomy        - patient CT voxels, as acquired (TCIA RIDER-LungCT).
+#   real_segmentation   - the dataset's tumor/neoplasm SEG (SegmentedPropertyType
+#                         = neoplasm). This is a NEOPLASM / TUMOR TARGET
+#                         segmentation, NOT a clinical radiotherapy GTV: RIDER
+#                         ships no RT plan or GTV provenance. Do not call it a GTV.
+#   simulated_field     - the proton beam / Bragg source is OUR synthetic,
+#                         patient-specific construction (no clinical plan exists).
+#   literature / proxy / heuristic - acoustic-map parameters; see
+#                         config/physical_constants.yaml + acoustic_evidence.yaml.
+#
+# This case REPLACES 4D-Lung patient-100 as the active main 3D case. Patient-100
+# is preserved as a legacy/regression reference (src/dose/topas_patient.py) and is
+# not touched here.
+# Nothing patient-derived is committed; only paths/UIDs/geometry live in this file.
+# =============================================================================
+
+dataset_root: "/Users/y.aykut/Desktop/Proton Therapy/ionoacoustic literature/Dataset/RIDER-LungCT/manifest-1719341001457/RIDER Lung CT"
+subject: RIDER-1346917136                 # real_anatomy
+study: 09-20-2006-NA-NA-29998             # primary imaging session (acq time 162029)
+frame_of_reference_uid: "1.3.6.1.4.1.14519.5.2.1.48527399192863684049091926044289950675"
+
+# ---- primary CT: STANDARD kernel, native 1.25 mm (the main working volume) ----
+primary_ct:
+  kernel: STANDARD
+  thickness_mm: 1.25
+  series_folder: "4.000000-NA-26499"
+  series_uid: "1.3.6.1.4.1.14519.5.2.1.226788822725792010003548618364668026499"
+  expect: {rows: 512, columns: 512, n_slices: 285, pixel_spacing_mm: 0.68359, fov_mm: 350, kvp: 120}
+
+# ---- tumor / neoplasm target segmentation (real_segmentation; SEG, not GTV) ----
+tumor_seg:
+  series_folder: "4.000000-Tumor Segmentation-45656"
+  series_uid: "1.3.6.1.4.1.14519.5.2.1.194364462279724325750342387014479045656"
+  references_ct_uid: "1.3.6.1.4.1.14519.5.2.1.226788822725792010003548618364668026499"
+  segmented_property_type: neoplasm
+  n_frames: 46
+  # SEG carries its OWN FrameOfReferenceUID (differs from the CT's). Map SEG->CT by
+  # the ReferencedSeriesSequence UID above + per-frame ImagePositionPatient slice
+  # matching in the shared LPS patient coordinate system -- NOT by FoR equality.
+  map_by: referenced_series_uid_and_ipp
+  seg_frame_of_reference_uid: "1.3.6.1.4.1.14519.5.2.1.221033032442094705688101490056809293861"
+
+# ---- later resolution-robustness arms (same acquisition, same kernel; DO NOT run yet) ----
+resolution_arms:
+  - {thickness_mm: 2.5, series_folder: "109.000000-NA-12787", series_uid: "1.3.6.1.4.1.14519.5.2.1.330369366885371543040813062106424112787", seg_folder: "109.000000-Tumor Segmentation-36133"}
+  - {thickness_mm: 5.0, series_folder: "2.000000-NA-75344",  series_uid: "1.3.6.1.4.1.14519.5.2.1.31618870386196717751518998229558175344",  seg_folder: "3.000000-Tumor Segmentation-84405"}
+
+# ---- common physical 3D crop (LPS mm) --------------------------------------
+# Anatomy-driven; computed by src.data.rider_loader.compute_crop from these margins.
+# entry side chosen from the tumor->skin geometry (S5 audit: right lung, lateral).
+# resolved_crop_mm is written back by the R2 verification step for reproducibility.
+crop:
+  entry_axis: lateral_right          # simulated_field: beam +x, right chest wall
+  probe_aperture_mm: 80.0            # sensor patch full-width about the beam axis (y,z)
+  distal_margin_mm: 25.0             # proton overshoot + TR refocus room beyond distal tumor
+  proximal_margin_mm: 15.0           # skin-side standoff/coupling room
+  lateral_margin_mm: 20.0            # extra tissue margin around propagation paths
+  pml_cells: 12                      # k-Wave PML per face (added at sim-build time)
+  # resolved by R2 (src rider_loader.compute_crop on the primary STANDARD 1.25 mm CT);
+  # LPS mm. Extent 144.9 x 121.0 x 136.2 mm; crop shape [z,y,x]=(110,178,213) at native px.
+  # Tumor (140605 vox / 46 slices, centroid LPS (-70.7, 7.7, -160.0)) fully enclosed.
+  resolved_crop_mm:
+    x: [-161.8, -16.9]
+    y: [-51.2, 69.8]
+    z: [-231.2, -95.0]
+
+# ---- simulated proton field (PREPARED, not launched) -----------------------
+# Prepared TOPAS control file: topas/rider_maincase_prepared.txt (DO NOT LAUNCH until
+# the DICOM<->IEC mapping is re-verified on a low-statistics dry run, as for patient-100).
+beam:
+  provenance: simulated_field
+  direction: right_lateral           # gantry 90 deg; beam travels +x (patient right->left)
+  target: tumor_seg_centroid         # aim point = neoplasm SEG centroid (NOT a clinical GTV)
+  aim_lps_mm: [-70.9, 7.6, -160.0]   # neoplasm SEG centroid
+  aim_full_ct_voxel_xyz: [143.9, 258.0, 140.0]
+  skin_entry_lps_mm: [-136.5, 7.6, -160.0]
+  patient_translation_mm: [76.3, -1.7, 2.5]   # tumor -> isocentre (voxel_to_topas_iec_mm); VERIFY on dry run
+  wepl_to_centroid_cm: 6.04          # HU->RSP proxy along the axis (crosses lung)
+  wepl_to_distal_edge_cm: 8.91
+  energy_MeV_centroid: 88            # Bragg peak at centroid (initial)
+  energy_MeV_distal_edge: 109        # Bragg peak at distal tumor edge
+  energy_search: bragg_at_target     # bisect E on |Bragg_depth - target| < ~1 mm (~4-6 TOPAS runs)
+  dose_scorer: DoseToMedium
+
+acoustic:
+  # The legacy baseline map in src.maps.hu_to_acoustic remains unchanged. Anatomy-aware
+  # whole-CT labels and versioned sound-speed scenarios are defined by
+  # src.maps.rider_acoustic + config/rider_acoustic_scenarios.yaml.
+  # Evidence/provenance: config/acoustic_evidence.yaml.
+  grid_dx_mm: 1.25                   # default acoustic grid (independent of CT thickness)
+  solver_forward: kwave              # forward truth + matched TR (3D)
+  solver_regression: jwave           # fast lossless regression / surrogate

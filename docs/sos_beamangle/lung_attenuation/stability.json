@@ -1,0 +1,218 @@
+{
+ "levels_db_cm_100k": {
+  "a": 40.0,
+  "b": 400.0
+ },
+ "kwave_stability_estimate": {
+  "RIDER-1344011628": {
+   "dt_production_s": 3.756891176470588e-08,
+   "alpha_power": 1.45,
+   "n_lung_voxels": 31166,
+   "original_lung_alpha0": [
+    13.89742374420166,
+    41.69226837158203
+   ],
+   "original_lung_db_cm_100k": [
+    0.493099182844162,
+    1.479297399520874
+   ],
+   "dt_limit_s": {
+    "original": 1.898662370977319e-07,
+    "a": 2.3378525458380612e-08,
+    "b": 2.5049065969728336e-09
+   }
+  },
+  "RIDER-8509201188": {
+   "dt_production_s": 3.799976470588235e-08,
+   "alpha_power": 1.45,
+   "n_lung_voxels": 24858,
+   "original_lung_alpha0": [
+    13.89742374420166,
+    41.69226837158203
+   ],
+   "original_lung_db_cm_100k": [
+    0.493099182844162,
+    1.479297399520874
+   ],
+   "dt_limit_s": {
+    "original": 1.447751307283034e-07,
+    "a": 1.713119780323186e-08
+   }
+  }
+ },
+ "patient_forward_e0": {
+  "RIDER-1344011628": {
+   "a": {
+    "finite": true,
+    "dt_s": 3.756891176470588e-08,
+    "n_detectors": 883,
+    "peak_ratio_percentiles_0_5_25_50_75_95_100": [
+     0.10320019869754694,
+     0.16468976268897503,
+     0.6705923806466068,
+     0.999999843652539,
+     1.219699801894921,
+     3.9563833263780865,
+     6.27173038593856
+    ],
+    "n_peak_up_more_than_1pct": 360,
+    "n_peak_down_more_than_1pct": 349
+   },
+   "b": {
+    "finite": false,
+    "error": "k-Wave forward output contains non-finite values"
+   }
+  }
+ },
+ "homogeneous_lung": {
+  "setup": {
+   "c_m_s": 593.5,
+   "rho": 222.0,
+   "dx_m": 0.000851562,
+   "alpha_power": 1.45,
+   "sensor_spacing_mm": 10.218744000000001,
+   "tan_pi_y_over_2": -1.1708495661125395
+  },
+  "first_order_phase_speed_100k_m_s": {
+   "original_max": 604.8936323540554,
+   "a": 1209.536998412431,
+   "b": -144.99786412297178
+  },
+  "runs": [
+   {
+    "case": "none",
+    "alpha0": 0.0,
+    "cfl": 0.15,
+    "finite": true,
+    "dt_s": 3.756891176470588e-08,
+    "f_bin_hz": 99972.77983786025,
+    "amp": [
+     11.51770581472468,
+     8.217687745714816
+    ],
+    "phase": [
+     2.5431008552172227,
+     -2.00250731017104
+    ],
+    "peak_pa": [
+     0.14175507426261902,
+     0.10100673139095306
+    ]
+   },
+   {
+    "case": "original_max",
+    "alpha0": 41.69227,
+    "cfl": 0.15,
+    "finite": true,
+    "dt_s": 3.756891176470588e-08,
+    "f_bin_hz": 99972.77983786025,
+    "amp": [
+     10.2471874554773,
+     6.210680738563801
+    ],
+    "phase": [
+     2.767615735132837,
+     -1.5796933514429101
+    ],
+    "peak_pa": [
+     0.13387064635753632,
+     0.087411068379879
+    ],
+    "atten_db_cm_100k": 1.386650445057072,
+    "phase_speed_100k_m_s": 604.585102302654
+   },
+   {
+    "case": "a",
+    "alpha0": 1127.3531725057815,
+    "cfl": 0.15,
+    "finite": false,
+    "error": "k-Wave forward output contains non-finite values"
+   },
+   {
+    "case": "b",
+    "alpha0": 11273.531725057814,
+    "cfl": 0.15,
+    "finite": false,
+    "error": "k-Wave forward output contains non-finite values"
+   },
+   {
+    "case": "a",
+    "alpha0": 1127.3531725057815,
+    "cfl": 0.08,
+    "finite": false,
+    "error": "k-Wave forward output contains non-finite values"
+   },
+   {
+    "case": "b",
+    "alpha0": 11273.531725057814,
+    "cfl": 0.008,
+    "finite": false,
+    "error": "k-Wave forward output contains non-finite values"
+   }
+  ]
+ },
+ "homogeneous_lung_python_backend": [
+  {
+   "case": "none",
+   "alpha0": 0.0,
+   "alpha_mode": null,
+   "cfl": 0.15,
+   "finite": true,
+   "dt_s": 3.756891176470588e-08,
+   "f_bin_hz": 99972.77983786025,
+   "amp": [
+    11.517716420505012,
+    8.217691913021675
+   ],
+   "phase": [
+    2.543099649092999,
+    -2.0025084182578166
+   ],
+   "peak_pa": [
+    0.1417550604063297,
+    0.10100669641687854
+   ],
+   "max_abs_last_10pct": 0.0018331220237906279
+  },
+  {
+   "case": "original_max",
+   "alpha0": 41.69227,
+   "alpha_mode": null,
+   "cfl": 0.15,
+   "finite": true,
+   "dt_s": 3.756891176470588e-08,
+   "f_bin_hz": 99972.77983786025,
+   "amp": [
+    10.247196639787797,
+    6.210681722684319
+   ],
+   "phase": [
+    2.767615526864672,
+    -1.5796942697851017
+   ],
+   "peak_pa": [
+    0.13387063712836775,
+    0.0874110506487848
+   ],
+   "max_abs_last_10pct": 0.0018214843566985793,
+   "atten_db_cm_100k": 1.386653199980558,
+   "phase_speed_100k_m_s": 604.585056284736
+  },
+  {
+   "case": "a",
+   "alpha0": 1127.3531725057815,
+   "alpha_mode": "no_dispersion",
+   "cfl": 0.15,
+   "finite": false,
+   "dt_s": 3.756891176470588e-08
+  },
+  {
+   "case": "b",
+   "alpha0": 11273.531725057814,
+   "alpha_mode": "no_dispersion",
+   "cfl": 0.15,
+   "finite": false,
+   "dt_s": 3.756891176470588e-08
+  }
+ ]
+}

@@ -1,0 +1,491 @@
+# Acoustic-property EVIDENCE ledger (Phase 2 -- primary-source extraction).
+#
+# Every implemented acoustic value must trace to a PRIMARY source with full provenance.
+# Values are extracted DIRECTLY from the primary PDFs, never copied from the Turkish
+# literature review (a secondary synthesis). Where the review was cross-checked it is
+# recorded as a check, not a source.
+#
+# IMPORTANT: this file is EVIDENCE ONLY. It does NOT change the production acoustic map
+# (src/maps/hu_to_acoustic.py) or any forward run. Wiring verified values into the model
+# and choosing nominal/uncertainty roles is Phase 5/6, after review.
+
+schema_version: 1
+
+project_acoustic_band:
+  note: >
+    Protoacoustic emission from a proton Bragg peak is broadband; the peak frequency is
+    set by the Bragg-peak spatial width (~50-150 kHz for a cm-scale peak), with content
+    from ~10 kHz to a few hundred kHz. The lowest Pichardo frequency, 270 kHz, is the
+    closest available primary datum. Any part of our band BELOW 270 kHz uses Pichardo as
+    a downward FREQUENCY EXTRAPOLATION.
+  approx_range_hz: [50000.0, 300000.0]
+  nearest_primary_frequency_hz: 270000.0
+
+# =====================================================================================
+# BONE (cortical + trabecular) -- Pichardo 2011  [EXTRACTED]
+# =====================================================================================
+_pichardo_2011: &pichardo
+  authors: "Pichardo S, Sin V W, Hynynen K"
+  title: "Multi-frequency characterization of the speed of sound and attenuation coefficient for longitudinal transmission of freshly excised human skulls"
+  journal: "Physics in Medicine & Biology"
+  year: 2011
+  volume_issue_pages: "56(1) 219-250"
+  doi: "10.1088/0031-9155/56/1/014"
+  material: "human calvaria (skull cap: frontal / parietal / occipital) bone"
+  sample_status: "ex vivo human, freshly excised, n=7 adult calvaria; degassed-water immersed"
+  density_definition: >
+    apparent density obtained from CT of the degassed-water-immersed specimen (kg/m^3);
+    this is CT-derived apparent density, NOT physical/dry bone density.
+  temperature:
+    stated_in_primary: false
+    conditions: "measurements in a degassed-water tank; heating controlled (no measurable rise at 4/6/8 W)"
+    presumed_C: 20
+    caveat: "room temperature, NOT body temperature (37 C); acoustic properties are temperature dependent."
+  measured_density_support_kg_m3: [1690, 2170]   # actual specimen densities, Table 1 range
+  tabulated_density_range_kg_m3: [1200, 2600]     # Tables 9/10 evaluation range
+  frequencies_hz: [270000.0, 836000.0, 1402000.0, 1965000.0, 2526000.0]
+  rib_applicability: >
+    Pichardo measured SKULL, not rib. Using its cortical values for ribs is a PROXY
+    (extrapolation across bone site). No rib-specific longitudinal-acoustic measurement is
+    available; the pending Perz 2015 PDF supplies rib GEOMETRY (cortical-shell thickness),
+    not rib acoustic speed/attenuation.
+
+bone_cortical_soundspeed:
+  status: extracted
+  primary_source: *pichardo
+  quantity: "longitudinal speed of sound"
+  units: "m/s"
+  frequency_hz: 270000.0
+  exact_location: "Table 9 (evaluated cs(rho), p.244), 270 kHz column; underlying spline knots Table 7 (p.243)"
+  cortical_vs_trabecular: >
+    Unified continuous cs(rho); 'cortical' is the high-density regime (rho >~ 1900) and
+    'trabecular' the lower. Abstract density-independent averages @270 kHz:
+    cortical 2384 +/- 130 m/s, trabecular 2140 +/- 130 m/s.
+  interpolation_method: >
+    LINEAR interpolation in apparent density of the Table 9 evaluated values at 270 kHz.
+    Do NOT use the Table 7 spline coefficients directly: the paper's footnote requires
+    rho in g/cm^3 (not kg/m^3) for their Matlab spline, an easy unit trap; the evaluated
+    Table 9 avoids it. NOTE: linear-over-evaluated-tables is OUR implementation choice; the
+    paper's original relationship is a per-frequency SPLINE fit (Tables 7/8), so linear-in-
+    density is a simplification, valid mainly within the measured support.
+  evidence_grade:
+    kind: measured
+    within_measured_support: "interpolation for rho in [1690, 2170] kg/m^3 @270 kHz"
+    beyond_support: "extrapolation for rho < 1690 or > 2170, or for frequency < 270 kHz"
+  # rho (kg/m^3) -> c (m/s), VERBATIM from Table 9
+  table9_c_vs_density_m_s:
+    270kHz:
+      1200: 1677.8
+      1300: 1765.3
+      1400: 1852.4
+      1500: 1939.1
+      1600: 2025.1
+      1700: 2109.7
+      1800: 2194.2
+      1900: 2289.8
+      2000: 2410.5
+      2100: 2566.3
+      2200: 2734.0
+      2300: 2890.7
+      2400: 3039.2
+      2500: 3184.1
+      2600: 3329.9
+    836kHz:      # secondary frequency, for dispersion reference only
+      1200: 1834.8
+      1300: 1959.4
+      1400: 2067.0
+      1500: 2152.3
+      1600: 2218.8
+      1700: 2278.9
+      1800: 2343.1
+      1900: 2414.4
+      2000: 2494.6
+      2100: 2585.5
+      2200: 2688.7
+      2300: 2805.9
+      2400: 2939.0
+      2500: 3089.5
+      2600: 3248.1
+  cross_check_review: "Turkish review quoted 270 kHz = 2410.5-3039.2 m/s for rho 2000-2400; matches Table 9 exactly."
+
+bone_cortical_attenuation:
+  status: extracted
+  primary_source: *pichardo
+  quantity: "longitudinal amplitude attenuation coefficient"
+  units: "Np/m"       # Nepers per metre. NOTE: Table 10 header mislabels 'm s-1'; it is Np/m (see Table 8 + abstract).
+  frequency_hz: 270000.0
+  exact_location: "Table 10 (evaluated alpha_s(rho), p.244), 270 kHz column; spline knots Table 8 (p.243)"
+  frequency_coverage: "attenuation measured only at 270, 836, 1402 kHz; none at 1965/2526 kHz. No power-law given -- use per-frequency table."
+  abstract_averages_np_m:
+    cortical:  {270kHz: 33, 836kHz: 240, 1402kHz: 307}
+    trabecular: {270kHz: 34, 836kHz: 216, 1402kHz: 375}
+  note_270kHz: "At 270 kHz both bone types show very low, statistically indistinguishable attenuation (cortical 33+/-9, trabecular 34+/-13 Np/m)."
+  unit_conversion: "dB/m = Np/m * 8.686. jWave's attenuation coefficient convention is UNVERIFIED -- Phase 3 solver spike (do not implement yet)."
+  interpolation_method: >
+    LINEAR in apparent density of the Table 10 evaluated values at 270 kHz. As for speed,
+    this linear-over-evaluated-tables scheme is OUR implementation choice, not the paper's
+    original spline fit (Table 8).
+  evidence_grade:
+    kind: measured
+    within_measured_support: "interpolation for rho in [1690, 2170] kg/m^3 @270 kHz"
+    beyond_support: "extrapolation for rho < 1690 or > 2170, or for frequency < 270 kHz"
+  # rho (kg/m^3) -> alpha (Np/m), VERBATIM from Table 10 (U-shaped, min near rho~1900)
+  table10_alpha_vs_density_np_m:
+    270kHz:
+      1200: 115.6
+      1300: 96.4
+      1400: 78.2
+      1500: 61.1
+      1600: 45.5
+      1700: 32.0
+      1800: 21.9
+      1900: 17.3
+      2000: 19.6
+      2100: 29.3
+      2200: 45.2
+      2300: 65.5
+      2400: 88.5
+      2500: 112.5
+      2600: 135.8
+    836kHz:
+      1200: 249.4
+      1300: 206.1
+      1400: 185.9
+      1500: 185.9
+      1600: 197.4
+      1700: 211.7
+      1800: 225.1
+      1900: 237.3
+      2000: 248.0
+      2100: 256.3
+      2200: 261.3
+      2300: 263.6
+      2400: 264.0
+      2500: 263.0
+      2600: 261.5
+
+bone_trabecular:
+  status: extracted
+  primary_source: *pichardo
+  note: >
+    Covered by the same unified cs(rho)/alpha(rho) in the low-density regime. Reported
+    separately by the paper (values given per bone type). Abstract averages @270-2526 kHz:
+    speed 2140/2300/2219/2133/1937 m/s; attenuation @270/836/1402 kHz 34/216/375 Np/m.
+
+# =====================================================================================
+# UNAVAILABLE primaries -- confirmed absent by the strong PDF audit (metadata + XMP +
+# raw-bytes DOI + first-page render), 2026-07-13. Numerical values stay UNSET; DO NOT
+# reconstruct them from the Turkish review. When a primary arrives, fill values here.
+# Each branch uses the standard availability fields:
+#   primary_status: unavailable
+#   available_evidence: abstract_only | secondary_summary | citation_only
+#   implementation_status: blocked_for_exact_values
+#   allowed_use: qualitative_relationship_only
+# =====================================================================================
+lung_soundspeed:
+  primary_status: available_cross_species_proxy
+  primary_source:
+    authors: "Dunn F"
+    year: 1986
+    title: "Attenuation and speed of ultrasound in lung: Dependence upon frequency and inflation"
+    doi: "10.1121/1.393818"
+    material: "freshly excised canine lung, density controlled by inflation"
+    conditions: "35.0 +/- 0.1 C; 1-5 MHz; density 0.35-0.70 g/cm3"
+    exact_location: "Table I"
+    local_pdf_sha256: "4bf0e0db825a27f5ddd9b8fab0e69dbfd07819a7bcc3cbb3740d7f50ede7e634"
+  dunn_table1_1mhz_density_to_speed_m_s:
+    350: 604.0
+    400: 644.0
+    450: 697.0
+    500: 787.0
+    700: 976.0
+  low_frequency_proxy:
+    source: "Pedersen and Ozcan 1986 values reproduced in Oelze et al. 2008 Table I"
+    source_frequency_hz: [10000.0, 800000.0]
+    species_and_preparation: "bovine lung; frozen/sliced/sealed preparation"
+    density_to_speed_m_s: {350: 583.0, 430: 640.0, 540: 733.0, 640: 842.0, 720: 948.0}
+  implementation_status: available_for_proxy_scenarios
+  allowed_use: cross_species_proxy_uncertainty
+  caveat: "No human patient-specific low-frequency measurement; do not call either branch ground truth."
+
+lung_attenuation:
+  primary_status: available_out_of_band
+  primary_source:
+    authors: "Dunn F"
+    year: 1986
+    title: "Attenuation and speed of ultrasound in lung: Dependence upon frequency and inflation"
+    doi: "10.1121/1.393818"
+    material: "freshly excised canine lung, density controlled by inflation"
+    conditions: "35.0 +/- 0.1 C; density 0.35-0.70 g/cm3"
+    exact_location: "Table I and definition immediately before Figure 2"
+  frequency_hz: [1000000.0, 5000000.0]
+  density_kg_m3: [350.0, 700.0]
+  coefficient_definition: "A in I = I0 * exp(-2 * A * path); A is amplitude attenuation in Np/cm"
+  table1_amplitude_attenuation_np_cm:
+    350: {1MHz: 4.8, 3MHz: 8.5, 5MHz: 13.2}
+    400: {1MHz: 4.2, 3MHz: 6.6, 5MHz: 11.4}
+    450: {1MHz: 3.9, 3MHz: 6.3, 5MHz: 10.3}
+    500: {1MHz: 3.3, 3MHz: 5.6, 5MHz: 8.6}
+    700: {1MHz: 1.6, 3MHz: 2.9, 5MHz: 4.9}
+  unit_conversion: "amplitude dB/cm = Np/cm * 20*log10(e) = Np/cm * 8.685889638"
+  finding: "attenuation increases strongly with frequency and decreases with increasing density"
+  implementation_status: available_as_explicit_out_of_band_placeholder
+  allowed_use: "density-dependent attenuation placeholder anchored at 1 MHz; not patient truth"
+  caveat: "The 1 MHz values are below-band extrapolation anchors for the 50-300 kHz RIDER solver; no validated human low-frequency lung coefficient is available."
+
+lung_impedance_density:
+  primary_status: available_out_of_band
+  primary_source:
+    authors: "Oelze M L, Miller R J, Blue J P Jr"
+    year: 2008
+    title: "Estimation of the acoustic impedance of lung versus level of inflation for different species and ages of animals"
+    doi: "10.1121/1.2973186"
+    material: "fresh ex-vivo rat, rabbit and pig lungs"
+    conditions: "37 +/- 0.5 C water; 3.5-10 MHz; four inflation pressures"
+    exact_location: "Abstract, Table I and Results"
+    local_pdf_sha256: "37e3efce322f409615907a448ce54fd078b6a1d64cdf4ed205d8cf5198c9e5a1"
+  measured_impedance_mrayl: {fully_inflated_average: 0.1, deflated_average: 1.4}
+  implementation_status: qualitative_support_only
+  allowed_use: cross_species_inflation_relationship
+  caveat: "Impedance does not uniquely determine density and sound speed; do not derive patient rho and c from it alone."
+
+rib_cortical_shell_geometry:
+  primary_status: available            # primary located 2026-07-13 (QuantifyingAnalysis2 audit)
+  primary_source:
+    authors: "Hostetler Z S, Stitzel J D, Weaver A A"
+    affiliation: "Wake Forest University School of Medicine, Biomedical Engineering"
+    title: "Comparing rib cortical thickness measurements from computed tomography (CT) and micro-CT"
+    journal: "Computers in Biology and Medicine"
+    year: 2019
+    volume_pages: "111:103330"
+    doi: "10.1016/j.compbiomed.2019.103330"
+  study:
+    sample: "17 rib specimens (left ribs 4-7, anterior & lateral regions) from 6 male post-mortem human subjects, 42-81 y"
+    clinical_ct: "SLICE THICKNESS 0.5 mm and 1.0 mm (in-plane ~0.6-1 mm/pixel, general statement); specimens gelatin-embedded to simulate soft tissue"
+    micro_ct_ground_truth: "SLICE THICKNESS 0.05 mm; scanned in air"
+    resolution_parameter_meaning: "0.5/1.0 mm are SLICE THICKNESS -- not pixel size, not isotropic voxel"
+    scanner_model: "not explicitly extracted from the PDF"
+    segmentation: "Mimics (Materialise): HU threshold for cortical bone -> region growing -> hole filling -> manual edit -> STL"
+    cortical_thickness_definition: >
+      CDM v2 (Cortical Density Method v2, Treece et al. 2015) in Stradwin: distance between the
+      fitted inner and outer cortical surfaces; FWHM model-based fit (the 'gold standard' on the
+      unblurred micro-CT). ~2500 measurements/specimen (clinical-CT) vs ~300000 (micro-CT).
+    location: "Abstract + Results (Section 3); Results give anterior thickness 1.12+/-0.43 mm (1.0 mm CT) vs 1.00+/-0.38 mm (micro-CT); lateral 1.30+/-0.48 vs 1.14+/-0.46 mm"
+  measured_bias:
+    clinical_ct_1p0mm_mean_overestimate_mm: 0.149    # MEAN offset vs micro-CT; n=17 ribs / 6 subjects
+    clinical_ct_0p5mm_mean_underestimate_mm: 0.005
+    underlying_thickness_sd_mm: "0.38-0.48"          # per-measurement SD >> the mean bias
+    sample_count: {ribs: 17, subjects: 6}
+    interpretation: >
+      Resolution-dependent partial-volume BIAS of the CDM v2 estimator at these slice
+      thicknesses; NOT a universal correction constant. The mean bias (0.149 mm) is small
+      relative to the ~0.4 mm thickness SD.
+    evidence_grade: measured
+  allowed_use: partial_volume_uncertainty_and_model_justification
+  not_allowed_use: subtract_fixed_bias_from_patient_shell
+  transferability_to_our_ct: limited_due_to_3mm_slice_thickness
+  transferability_note: >
+    Their 0.5/1.0 mm are SLICE THICKNESS. Our patient CT is 0.98 x 0.98 x 3.0 mm: in-plane
+    (~1 mm) is comparable to their clinical-CT, but our 3.0 mm SLICE THICKNESS is 3x coarser
+    than their coarsest (1.0 mm) condition. The partial-volume bias is therefore expected to be
+    LARGER and different -- do NOT equate our CT to their '1.0 mm' case or apply the 0.149 mm.
+  doi_caveat: >
+    The DOI 10.1016/j.clinimag.2014.11.006 previously supplied for 'Perz' resolves to Jordan
+    et al. 'CT pulmonary angiography in pregnant and postpartum women' (Clinical Imaging 39
+    (2015) 251-253), NOT a rib paper. Hostetler 2019 supersedes it as the human rib
+    cortical-thickness / clinical-CT-vs-microCT primary.
+  note: "GEOMETRY only; rib cortical ACOUSTIC speed/attenuation still uses the Pichardo skull proxy."
+
+rib_acoustic_properties:
+  primary_status: available_high_frequency
+  primary_source:
+    title: "Rib quality assessment using quantitative ultrasound imaging of bone"
+    journal: "Ultrasonics"
+    year: 2026
+    volume_pages: "163:107995"
+    doi: "10.1016/j.ultras.2026.107995"
+    material: "human in-vivo rib (n=10 healthy volunteers, antero-lateral 4th-6th ribs + tibia midshaft) + in-silico micro-CT rib models"
+  measurement:
+    quantities: "apparent integrated backscatter (AIB) and attenuation coefficient"
+    units: "dB/mm"
+    geometry: "128-element array, 6 MHz center frequency; RF sampled at 40 MHz / 12-bit"
+    frequency_of_attenuation: "7-8 MHz (correlated with cortical porosity / trabecular BV-TV)"
+    caveat: "the alpha_abs = 2.1 dB/mm value in the paper is an IN-SILICO model material property (bone), NOT a measured in-vivo rib coefficient"
+    location: "Abstract + Methods; in-vivo n=10, attenuation at 7-8 MHz"
+  frequency_hz_measured: [6000000.0, 8000000.0]     # 12-160x above our 50-500 kHz band
+  available_evidence: primary_measured
+  allowed_use: qualitative_relationship_and_high_frequency_bound
+  implementation_status: blocked_for_50_500kHz_exact_values
+  constraint: "do NOT extrapolate attenuation to 50-500 kHz without a separately validated frequency model; do NOT insert its numbers into production or candidate low-frequency mapping."
+  blocks: "our-band (50-500 kHz) rib attenuation"
+
+thorax_attenuation_relative:
+  primary_status: available_relative_only
+  primary_source:
+    title: "Attenuation Tomography Using Low-Frequency Ultrasound for Thorax Imaging: A Feasibility Study"
+    journal: "IEEE Transactions on Biomedical Engineering"
+    year: 2024
+    volume_pages: "71(8)"
+    doi: "10.1109/TBME.2024.3369416"
+    material: "human in-vivo thorax (n=10 subjects) + numerical simulation"
+  quantity_characterization:
+    absolute_or_relative: relative              # 'attenuation-factor DIFFERENTIAL imaging' (inspiration vs expiration)
+    local_or_path_integrated: path_integrated   # reconstructed from ray paths / energy variation of first-arrival
+    pressure_or_intensity: intensity            # energy-based (first-arrival energy variation)
+    calibration: normalized_tomographic_units   # an 'attenuation factor', NOT calibrated Np/m or dB/cm
+  frequency_band_hz: [10000.0, 750000.0]        # thorax-penetrating low-freq band (5-30 kHz + 750 kHz)
+  allowed_use: spatial_pattern_or_ranking_validation_only
+  not_allowed_use: absolute_attenuation_coefficient
+  note: >
+    Closest HUMAN in-vivo LOW-frequency thorax attenuation, but relative/differential -> cannot
+    set an absolute chest-wall/lung alpha. chestwall_attenuation stays unavailable (needs Patterson 2020).
+
+bone_cortical_uncertainty_support:
+  primary_status: proxy_available
+  proxies:
+    - {title: "Ultrasound attenuation of cortical bone", journal: "European Radiology Experimental",
+       year: 2024, doi: "10.1186/s41747-023-00418-w", material: "bovine cortical bone, 36 strips, 5 MHz -- SoS + attenuation"}
+    - {title: "Estimation of thickness and speed of sound in cortical bone (multifocus pulse-echo)",
+       journal: "IEEE TUFFC", year: 2020, doi: "10.1109/tuffc.2019.2948896", material: "bovine tibia ex vivo -- cortical compressional speed"}
+  allowed_use: bound_uncertainty_only               # animal / MHz -> do NOT change nominal
+  note: "Supports bone uncertainty bounds only; nominal bone c/alpha remains Pichardo 2011 (skull)."
+
+chestwall_attenuation:
+  primary_status: available_out_of_band
+  primary_source:
+    authors: "Patterson B, Miller D L"
+    year: 2020
+    title: "Experimental measurements of ultrasound attenuation in human chest wall and assessment of the mechanical index for lung ultrasound"
+    doi: "10.1016/j.ultrasmedbio.2020.01.031"
+    material: "15 unembalmed, never-frozen human cadaver chest-wall samples"
+    full_text: "PMCID PMC7185178"
+  frequency_hz: [1600000.0, 5000000.0]
+  linear_attenuation_db_cm_mhz: {all_measurements_fit: 1.44, sample_mean: 1.43, sample_sd: 0.32}
+  power_law_db_cm: {coefficient: 0.83, exponent: 1.45}
+  implementation_status: blocked_for_protoacoustic_band
+  allowed_use: human_chestwall_variability_and_high_frequency_context
+  caveat: "Bulk intercostal path attenuation, not a local tissue coefficient; do not extrapolate to 50-300 kHz."
+
+chen_protoacoustic_phantom_attenuation:
+  primary_status: unavailable_in_source
+  primary_source:
+    authors: "Chen Y et al."
+    year: 2025
+    title: "Accuracy verification of protoacoustic measurements in a heterogeneous phantom by an optical hydrophone"
+    doi: "10.1002/mp.17575"
+    exact_location: "Methods, Section 2.2, p. 1896"
+  finding: "The paper reports bone sound speed and density, but explicitly states that sound-pressure absorption was not considered in its k-Wave simulation."
+  allowed_use: "none for numerical attenuation coefficients"
+  caveat: "Do not attribute a bone attenuation coefficient to Chen et al."
+
+hu_to_velocity_correlation:
+  primary_status: available
+  primary_source:
+    authors: "Webb T D et al."
+    year: 2018
+    title: "Measurements of the Relationship Between CT Hounsfield Units and Acoustic Velocity and How it Changes with Photon Energy and Reconstruction Method"
+    doi: "10.1109/TUFFC.2018.2828323"
+    material: "ex-vivo human skull fragments"
+    full_text: "PMCID PMC6118210"
+  r_squared_range: [0.23, 0.53]
+  best_model_velocity_sd_m_s: 160.0
+  implementation_status: uncertainty_justification_only
+  allowed_use: justify_hu_to_velocity_uncertainty
+  caveat: "Scanner energy and reconstruction kernel materially change the HU-velocity relationship; not a rib calibration."
+
+# =====================================================================================
+# Physical air / gas -- authoritative standards (NOT a literature paper). [PREPARED]
+# =====================================================================================
+air_external_and_gas:
+  primary_status: standard_reference
+  source: "Ideal-gas / standard-atmosphere acoustics (ISO 9613-1; CRC Handbook). Deterministic, not a measurement paper."
+  soundspeed:
+    value_m_s: 353.0
+    temperature_C: 37
+    formula: "c = 331.3 * sqrt(1 + T_C/273.15)  (dry air)"
+    note: "343 m/s at 20 C."
+
+  density:
+    value_kg_m3: 1.14
+    temperature_C: 37
+    pressure_kPa: 101.325
+    formula: "rho = P / (R_specific * T),  R_specific = 287.05 J/(kg K),  T in K"
+    note: "1.204 kg/m^3 at 20 C."
+  p0_policy: "external air, tracheal/bronchial lumen and bowel gas: p0 = 0 (negligible dose deposition)."
+  role: "propagation / reflection boundary, NOT a thermoacoustic source."
+  solver_note: >
+    Physical air (c=353, rho=1.14) embedded in tissue is numerically STABLE (finite) in
+    the jWave time-domain pseudospectral solver at our scale (test_jwave_attenuation_
+    capability.py). Air's low sound speed does NOT shrink dt (dt set by MAX sound speed).
+    Sharp air-tissue interfaces may ring (pseudospectral Gibbs) -- a quality, not stability,
+    concern; a smoothed interface or reflecting-boundary treatment can be evaluated later.
+  distinguish: "external air vs tracheal/bronchial lumen vs bowel gas vs (separately) aerated lung parenchyma -- parenchyma is NOT free air (see lung_* branches)."
+  free_air_values_status: available_standard_backed   # physical free-air c=353 m/s and rho=1.14 kg/m^3 (37 C) are standard-backed and AVAILABLE
+  unresolved: >
+    NOT the free-air property values (those are settled). What remains unresolved is the
+    ANATOMICAL air-cavity TREATMENT -- how to represent external air vs tracheal/bronchial
+    lumen vs bowel gas at their tissue interfaces in the solver (sharp vs smoothed vs
+    reflecting boundary; CFL cost) -- and the distinction of those free-air cavities from
+    AERATED LUNG PARENCHYMA, which is not free air and remains unavailable (lung_* branches).
+
+proton_temporal_pulse:
+  primary_status: available
+  assmann_2015:
+    title: "Ionoacoustic characterization of the proton Bragg peak with submillimeter accuracy"
+    doi: "10.1118/1.4905047"
+    measured_energy_mev: 20.0
+    measured_pulse_width_ns: [8.0, 473.0]
+    clinical_extrapolation:
+      energy_mev: 150.0
+      shape: gaussian
+      sigma_us: 1.5
+      fwhm_us: 3.532
+    exact_location: "Results pulse-width study and Figure 8 clinical-energy simulation"
+  lehrack_2017:
+    title: "Submillimeter ionoacoustic range determination for protons in water at a clinical synchrocyclotron"
+    doi: "10.1088/1361-6560/aa81f8"
+    energy_mev: [145.0, 227.0]
+    accelerator: "IBA clinical superconducting synchrocyclotron"
+    pulse_shape: gaussian_like
+    pulse_fwhm_us: 3.7
+    caveat: "The measured clinical pulse is an accelerator example, not a patient-specific RIDER beam measurement."
+  allowed_use: "Gaussian temporal-source sensitivity over 1-10 us with 3.7 us frozen nominal"
+
+absolute_detector_noise:
+  primary_status: available_with_transfer_caveat
+  jones_2016:
+    title: "Acoustic time-of-flight for proton range verification in water"
+    doi: "10.1118/1.4961120"
+    measured_noise_pa: 0.027
+    measured_signal_pa_per_1e7_protons: 0.0052
+    detector_distance_cm: 5.0
+    setting: clinical treatment room, water phantom
+  ahmad_2015:
+    title: "Proton-Acoustic Range Verification in Proton Therapy"
+    doi: "10.1118/1.4929939"
+    calculated_transducer_noise_pa: [0.012, 0.028]
+    center_frequency_khz: [70.0, 380.0]
+  allowed_use: "absolute-noise feasibility and coherent-averaging calculation"
+  caveat: >
+    These are water-phantom measurements or calculated thermal-noise levels, not
+    a calibrated patient-contact detector noise spectrum for the RIDER geometry.
+
+# =====================================================================================
+# Solver capability (Phase 3 spike findings) -- see tests/test_jwave_attenuation_capability.py
+# =====================================================================================
+solver_capability:
+  time_domain_attenuation_supported: false
+  finding: >
+    jWave simulate_wave_propagation (time domain; our forward + TR path) does NOT apply
+    medium.attenuation. The symplectic update is lossless (momentum + mass conservation +
+    equation of state). medium.attenuation is accepted (scalar or field) but only used to
+    grab a Field reference for PML setup (time_varying.py L349). Verified empirically:
+    recorded traces are identical for attenuation 0, 1e4, and a 1e4 field.
+  implication: >
+    Bone / lung / chest-wall ATTENUATION cannot be modelled in the current time-domain
+    forward without a solver change: options are the frequency-domain Helmholtz solver
+    (which does use the power-law absorption), a custom absorbing term, or a post-hoc
+    per-path amplitude weighting. This is a hard prerequisite for any attenuation ablation.
+  attenuation_unit_convention: "k-Wave power law: alpha0 in dB/(MHz^y cm) -> Np/((rad/s)^y m) via jwave.acoustics.conversion.db2neper(alpha, y)."
+  dispersion: "not applied in the time-domain solver."
+  spatially_varying_attenuation: "Medium accepts an attenuation field, but the time-domain solver ignores it (no spatial absorption)."

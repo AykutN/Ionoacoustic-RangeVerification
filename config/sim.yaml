@@ -1,0 +1,7 @@
+grid:
+  nx: 256
+  nz: 256
+  dx_m: 0.0002        # 0.2 mm -> 51.2 mm domain
+pml_size: 20
+cfl: 0.3
+record_time_factor: 1.2   # simulate 1.2x the domain-crossing time

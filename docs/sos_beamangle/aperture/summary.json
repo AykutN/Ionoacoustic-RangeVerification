@@ -1,0 +1,1863 @@
+{
+ "qa_w0": {
+  "subject": "RIDER-1346917136",
+  "max_rel_crb_diff": 0.0,
+  "choices_identical": true
+ },
+ "patients": {
+  "RIDER-1346917136": {
+   "n_candidates": 862,
+   "n_admissible": 21,
+   "span_mm": [
+    -9.254241388334396,
+    9.756393765049417
+   ],
+   "single_detector_v3": {
+    "n_cells": 12,
+    "n_different": 10,
+    "n_no_rmse_best": 0
+   },
+   "widths": {
+    "5": {
+     "n_probes": 18,
+     "elements_min": 4,
+     "elements_max": 5,
+     "n_at_iteration_limit": 2,
+     "max_recheck_shift_mm": 0.0,
+     "cells": {
+      "direct+10us": {
+       "R1_rms": {
+        "crb_best_centre": 199,
+        "rmse_best_centre": 189,
+        "same": false,
+        "distance_mm": 9.953278879305671,
+        "apertures_overlap": false,
+        "rmse_regret": 1.0034333847459425,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 2,
+        "crb_at_crb_best_mm": 0.009988451644201188,
+        "rmse_at_crb_best_mm": 1.5601290718961542,
+        "rmse_best_mm": 0.7787277000447888
+       },
+       "S1_fat_1445": {
+        "crb_best_centre": 199,
+        "rmse_best_centre": 196,
+        "same": false,
+        "distance_mm": 2.8185302670384766,
+        "apertures_overlap": true,
+        "rmse_regret": 2.261703368241343,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.009988451644201188,
+        "rmse_at_crb_best_mm": 0.37221313454882515,
+        "rmse_best_mm": 0.1141161818002832
+       },
+       "S2_bone_minus19": {
+        "crb_best_centre": 199,
+        "rmse_best_centre": 195,
+        "same": false,
+        "distance_mm": 4.323428069650282,
+        "apertures_overlap": false,
+        "rmse_regret": 6.605247012559733,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.009988451644201188,
+        "rmse_at_crb_best_mm": 0.10828558011575867,
+        "rmse_best_mm": 0.014238272594819046
+       },
+       "S3_bone_minus28": {
+        "crb_best_centre": 199,
+        "rmse_best_centre": 194,
+        "same": false,
+        "distance_mm": 4.976639439652822,
+        "apertures_overlap": false,
+        "rmse_regret": 9.651280035299346,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.009988451644201188,
+        "rmse_at_crb_best_mm": 0.15093774674472388,
+        "rmse_best_mm": 0.014170855169003346
+       }
+      },
+      "direct+30us": {
+       "R1_rms": {
+        "crb_best_centre": 199,
+        "rmse_best_centre": 185,
+        "same": false,
+        "distance_mm": 14.273861775304413,
+        "apertures_overlap": false,
+        "rmse_regret": 1.0038314642953146,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.009564890116584308,
+        "rmse_at_crb_best_mm": 1.536699767025225,
+        "rmse_best_mm": 0.7668807454152012
+       },
+       "S1_fat_1445": {
+        "crb_best_centre": 199,
+        "rmse_best_centre": 196,
+        "same": false,
+        "distance_mm": 2.8185302670384766,
+        "apertures_overlap": true,
+        "rmse_regret": 5.641347088544934,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.009564890116584308,
+        "rmse_at_crb_best_mm": 0.38004290815859054,
+        "rmse_best_mm": 0.05722376847523789
+       },
+       "S2_bone_minus19": {
+        "crb_best_centre": 199,
+        "rmse_best_centre": 184,
+        "same": false,
+        "distance_mm": 15.781993010820543,
+        "apertures_overlap": false,
+        "rmse_regret": 1.7731114036404745,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.009564890116584308,
+        "rmse_at_crb_best_mm": 0.0655441636035752,
+        "rmse_best_mm": 0.023635604223303252
+       },
+       "S3_bone_minus28": {
+        "crb_best_centre": 199,
+        "rmse_best_centre": 197,
+        "same": false,
+        "distance_mm": 1.5285626530109897,
+        "apertures_overlap": true,
+        "rmse_regret": 1.6102780970169923,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.009564890116584308,
+        "rmse_at_crb_best_mm": 0.06830278747477891,
+        "rmse_best_mm": 0.02616686227909389
+       }
+      },
+      "full": {
+       "R1_rms": {
+        "crb_best_centre": 199,
+        "rmse_best_centre": 195,
+        "same": false,
+        "distance_mm": 4.323428069650282,
+        "apertures_overlap": false,
+        "rmse_regret": 4.0671116743672995,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.007873985188039074,
+        "rmse_at_crb_best_mm": 1.3380600197725703,
+        "rmse_best_mm": 0.26406760019545966
+       },
+       "S1_fat_1445": {
+        "crb_best_centre": 199,
+        "rmse_best_centre": 199,
+        "same": true,
+        "distance_mm": 0.0,
+        "apertures_overlap": true,
+        "rmse_regret": 0.0,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.007873985188039074,
+        "rmse_at_crb_best_mm": 0.07293721531376757,
+        "rmse_best_mm": 0.07293721531376757
+       },
+       "S2_bone_minus19": {
+        "crb_best_centre": 199,
+        "rmse_best_centre": 199,
+        "same": true,
+        "distance_mm": 0.0,
+        "apertures_overlap": true,
+        "rmse_regret": 0.0,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.007873985188039074,
+        "rmse_at_crb_best_mm": 0.03805475167146693,
+        "rmse_best_mm": 0.03805475167146693
+       },
+       "S3_bone_minus28": {
+        "crb_best_centre": 199,
+        "rmse_best_centre": 182,
+        "same": false,
+        "distance_mm": 17.293712278601156,
+        "apertures_overlap": false,
+        "rmse_regret": 0.0635109115641046,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.007873985188039074,
+        "rmse_at_crb_best_mm": 0.09581011313807847,
+        "rmse_best_mm": 0.09008850976166348
+       }
+      }
+     },
+     "saturation": {
+      "direct+10us": {
+       "R1_saturated_solves": 2,
+       "R1_probes_with_saturated_draw": 2,
+       "S1_fat_1445": 0,
+       "S2_bone_minus19": 0,
+       "S3_bone_minus28": 0
+      },
+      "direct+30us": {
+       "R1_saturated_solves": 0,
+       "R1_probes_with_saturated_draw": 0,
+       "S1_fat_1445": 0,
+       "S2_bone_minus19": 0,
+       "S3_bone_minus28": 0
+      },
+      "full": {
+       "R1_saturated_solves": 0,
+       "R1_probes_with_saturated_draw": 0,
+       "S1_fat_1445": 0,
+       "S2_bone_minus19": 0,
+       "S3_bone_minus28": 0
+      }
+     },
+     "counts": {
+      "n_cells": 12,
+      "n_no_rmse_best": 0,
+      "n_different": 10,
+      "n_not_overlapping": 7,
+      "n_crb_best_saturated": 0
+     }
+    },
+    "10": {
+     "n_probes": 12,
+     "elements_min": 9,
+     "elements_max": 10,
+     "n_at_iteration_limit": 4,
+     "max_recheck_shift_mm": 0.0,
+     "cells": {
+      "direct+10us": {
+       "R1_rms": {
+        "crb_best_centre": 196,
+        "rmse_best_centre": 189,
+        "same": false,
+        "distance_mm": 7.13693088765222,
+        "apertures_overlap": true,
+        "rmse_regret": 0.732959077560063,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 4,
+        "crb_at_crb_best_mm": 0.012684722683559198,
+        "rmse_at_crb_best_mm": 1.3313189415049576,
+        "rmse_best_mm": 0.7682344948268492
+       },
+       "S1_fat_1445": {
+        "crb_best_centre": 196,
+        "rmse_best_centre": 196,
+        "same": true,
+        "distance_mm": 0.0,
+        "apertures_overlap": true,
+        "rmse_regret": 0.0,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.012684722683559198,
+        "rmse_at_crb_best_mm": 0.058992173194052866,
+        "rmse_best_mm": 0.058992173194052866
+       },
+       "S2_bone_minus19": {
+        "crb_best_centre": 196,
+        "rmse_best_centre": 193,
+        "same": false,
+        "distance_mm": 3.6812663511683024,
+        "apertures_overlap": true,
+        "rmse_regret": 2.175405771554096,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.012684722683559198,
+        "rmse_at_crb_best_mm": 0.05320610369996331,
+        "rmse_best_mm": 0.01675568652566987
+       },
+       "S3_bone_minus28": {
+        "crb_best_centre": 196,
+        "rmse_best_centre": 192,
+        "same": false,
+        "distance_mm": 4.323428069650284,
+        "apertures_overlap": true,
+        "rmse_regret": 4.344895210171828,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.012684722683559198,
+        "rmse_at_crb_best_mm": 0.08993940935618246,
+        "rmse_best_mm": 0.016827160462382775
+       }
+      },
+      "direct+30us": {
+       "R1_rms": {
+        "crb_best_centre": 196,
+        "rmse_best_centre": 186,
+        "same": false,
+        "distance_mm": 10.808570174125734,
+        "apertures_overlap": false,
+        "rmse_regret": 0.8639868435251115,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.011972205452973126,
+        "rmse_at_crb_best_mm": 1.324573751608787,
+        "rmse_best_mm": 0.710613251488297
+       },
+       "S1_fat_1445": {
+        "crb_best_centre": 196,
+        "rmse_best_centre": 196,
+        "same": true,
+        "distance_mm": 0.0,
+        "apertures_overlap": true,
+        "rmse_regret": 0.0,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.011972205452973126,
+        "rmse_at_crb_best_mm": 0.013401849787554078,
+        "rmse_best_mm": 0.013401849787554078
+       },
+       "S2_bone_minus19": {
+        "crb_best_centre": 196,
+        "rmse_best_centre": 196,
+        "same": true,
+        "distance_mm": 0.0,
+        "apertures_overlap": true,
+        "rmse_regret": 0.0,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.011972205452973126,
+        "rmse_at_crb_best_mm": 0.012450579272756692,
+        "rmse_best_mm": 0.012450579272756692
+       },
+       "S3_bone_minus28": {
+        "crb_best_centre": 196,
+        "rmse_best_centre": 196,
+        "same": true,
+        "distance_mm": 0.0,
+        "apertures_overlap": true,
+        "rmse_regret": 0.0,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.011972205452973126,
+        "rmse_at_crb_best_mm": 0.017818142134787645,
+        "rmse_best_mm": 0.017818142134787645
+       }
+      },
+      "full": {
+       "R1_rms": {
+        "crb_best_centre": 196,
+        "rmse_best_centre": 195,
+        "same": false,
+        "distance_mm": 1.5285626530109897,
+        "apertures_overlap": true,
+        "rmse_regret": 3.815287602408427,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.00946829020360305,
+        "rmse_at_crb_best_mm": 1.0054139190878537,
+        "rmse_best_mm": 0.20879623443155987
+       },
+       "S1_fat_1445": {
+        "crb_best_centre": 196,
+        "rmse_best_centre": 196,
+        "same": true,
+        "distance_mm": 0.0,
+        "apertures_overlap": true,
+        "rmse_regret": 0.0,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.00946829020360305,
+        "rmse_at_crb_best_mm": 0.3866724839015087,
+        "rmse_best_mm": 0.3866724839015087
+       },
+       "S2_bone_minus19": {
+        "crb_best_centre": 196,
+        "rmse_best_centre": 196,
+        "same": true,
+        "distance_mm": 0.0,
+        "apertures_overlap": true,
+        "rmse_regret": 0.0,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.00946829020360305,
+        "rmse_at_crb_best_mm": 0.08684109578588982,
+        "rmse_best_mm": 0.08684109578588982
+       },
+       "S3_bone_minus28": {
+        "crb_best_centre": 196,
+        "rmse_best_centre": 196,
+        "same": true,
+        "distance_mm": 0.0,
+        "apertures_overlap": true,
+        "rmse_regret": 0.0,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.00946829020360305,
+        "rmse_at_crb_best_mm": 0.16740152791789362,
+        "rmse_best_mm": 0.16740152791789362
+       }
+      }
+     },
+     "saturation": {
+      "direct+10us": {
+       "R1_saturated_solves": 4,
+       "R1_probes_with_saturated_draw": 4,
+       "S1_fat_1445": 0,
+       "S2_bone_minus19": 0,
+       "S3_bone_minus28": 0
+      },
+      "direct+30us": {
+       "R1_saturated_solves": 0,
+       "R1_probes_with_saturated_draw": 0,
+       "S1_fat_1445": 0,
+       "S2_bone_minus19": 0,
+       "S3_bone_minus28": 0
+      },
+      "full": {
+       "R1_saturated_solves": 0,
+       "R1_probes_with_saturated_draw": 0,
+       "S1_fat_1445": 0,
+       "S2_bone_minus19": 0,
+       "S3_bone_minus28": 0
+      }
+     },
+     "counts": {
+      "n_cells": 12,
+      "n_no_rmse_best": 0,
+      "n_different": 5,
+      "n_not_overlapping": 1,
+      "n_crb_best_saturated": 0
+     }
+    },
+    "20": {
+     "n_probes": 4,
+     "elements_min": 18,
+     "elements_max": 19,
+     "n_at_iteration_limit": 0,
+     "max_recheck_shift_mm": null,
+     "cells": {
+      "direct+10us": {
+       "R1_rms": {
+        "crb_best_centre": 192,
+        "rmse_best_centre": 189,
+        "same": false,
+        "distance_mm": 2.8185302670385033,
+        "apertures_overlap": true,
+        "rmse_regret": 0.31838588876194507,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.01656539825198904,
+        "rmse_at_crb_best_mm": 1.1121198316215948,
+        "rmse_best_mm": 0.8435465223812064
+       },
+       "S1_fat_1445": {
+        "crb_best_centre": 192,
+        "rmse_best_centre": 192,
+        "same": true,
+        "distance_mm": 0.0,
+        "apertures_overlap": true,
+        "rmse_regret": 0.0,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.01656539825198904,
+        "rmse_at_crb_best_mm": 0.18977488877146031,
+        "rmse_best_mm": 0.18977488877146031
+       },
+       "S2_bone_minus19": {
+        "crb_best_centre": 192,
+        "rmse_best_centre": 189,
+        "same": false,
+        "distance_mm": 2.8185302670385033,
+        "apertures_overlap": true,
+        "rmse_regret": 2.035685074239724,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.01656539825198904,
+        "rmse_at_crb_best_mm": 0.08418939026920792,
+        "rmse_best_mm": 0.027733242484085027
+       },
+       "S3_bone_minus28": {
+        "crb_best_centre": 192,
+        "rmse_best_centre": 189,
+        "same": false,
+        "distance_mm": 2.8185302670385033,
+        "apertures_overlap": true,
+        "rmse_regret": 2.005836690130782,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.01656539825198904,
+        "rmse_at_crb_best_mm": 0.14076153202708178,
+        "rmse_best_mm": 0.04682940110793489
+       }
+      },
+      "direct+30us": {
+       "R1_rms": {
+        "crb_best_centre": 192,
+        "rmse_best_centre": 189,
+        "same": false,
+        "distance_mm": 2.8185302670385033,
+        "apertures_overlap": true,
+        "rmse_regret": 0.2509195098533499,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.015451467691176368,
+        "rmse_at_crb_best_mm": 1.1402888470181407,
+        "rmse_best_mm": 0.9115605265056752
+       },
+       "S1_fat_1445": {
+        "crb_best_centre": 192,
+        "rmse_best_centre": 192,
+        "same": true,
+        "distance_mm": 0.0,
+        "apertures_overlap": true,
+        "rmse_regret": 0.0,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.015451467691176368,
+        "rmse_at_crb_best_mm": 0.11816410653657815,
+        "rmse_best_mm": 0.11816410653657815
+       },
+       "S2_bone_minus19": {
+        "crb_best_centre": 192,
+        "rmse_best_centre": 191,
+        "same": false,
+        "distance_mm": 0.9667479059568701,
+        "apertures_overlap": true,
+        "rmse_regret": 0.4625289454029049,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.015451467691176368,
+        "rmse_at_crb_best_mm": 0.026642483631329917,
+        "rmse_best_mm": 0.018216722284419683
+       },
+       "S3_bone_minus28": {
+        "crb_best_centre": 192,
+        "rmse_best_centre": 192,
+        "same": true,
+        "distance_mm": 0.0,
+        "apertures_overlap": true,
+        "rmse_regret": 0.0,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.015451467691176368,
+        "rmse_at_crb_best_mm": 0.015711001918826913,
+        "rmse_best_mm": 0.015711001918826913
+       }
+      },
+      "full": {
+       "R1_rms": {
+        "crb_best_centre": 192,
+        "rmse_best_centre": 192,
+        "same": true,
+        "distance_mm": 0.0,
+        "apertures_overlap": true,
+        "rmse_regret": 0.0,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.012131999806127532,
+        "rmse_at_crb_best_mm": 0.7554698442626185,
+        "rmse_best_mm": 0.7554698442626185
+       },
+       "S1_fat_1445": {
+        "crb_best_centre": 192,
+        "rmse_best_centre": 192,
+        "same": true,
+        "distance_mm": 0.0,
+        "apertures_overlap": true,
+        "rmse_regret": 0.0,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.012131999806127532,
+        "rmse_at_crb_best_mm": 0.4170204752841844,
+        "rmse_best_mm": 0.4170204752841844
+       },
+       "S2_bone_minus19": {
+        "crb_best_centre": 192,
+        "rmse_best_centre": 192,
+        "same": true,
+        "distance_mm": 0.0,
+        "apertures_overlap": true,
+        "rmse_regret": 0.0,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.012131999806127532,
+        "rmse_at_crb_best_mm": 0.08051814959687524,
+        "rmse_best_mm": 0.08051814959687524
+       },
+       "S3_bone_minus28": {
+        "crb_best_centre": 192,
+        "rmse_best_centre": 192,
+        "same": true,
+        "distance_mm": 0.0,
+        "apertures_overlap": true,
+        "rmse_regret": 0.0,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.012131999806127532,
+        "rmse_at_crb_best_mm": 0.17096104852296626,
+        "rmse_best_mm": 0.17096104852296626
+       }
+      }
+     },
+     "saturation": {
+      "direct+10us": {
+       "R1_saturated_solves": 0,
+       "R1_probes_with_saturated_draw": 0,
+       "S1_fat_1445": 0,
+       "S2_bone_minus19": 0,
+       "S3_bone_minus28": 0
+      },
+      "direct+30us": {
+       "R1_saturated_solves": 0,
+       "R1_probes_with_saturated_draw": 0,
+       "S1_fat_1445": 0,
+       "S2_bone_minus19": 0,
+       "S3_bone_minus28": 0
+      },
+      "full": {
+       "R1_saturated_solves": 0,
+       "R1_probes_with_saturated_draw": 0,
+       "S1_fat_1445": 0,
+       "S2_bone_minus19": 0,
+       "S3_bone_minus28": 0
+      }
+     },
+     "counts": {
+      "n_cells": 12,
+      "n_no_rmse_best": 0,
+      "n_different": 5,
+      "n_not_overlapping": 0,
+      "n_crb_best_saturated": 0
+     }
+    }
+   }
+  },
+  "RIDER-1332496276": {
+   "n_candidates": 963,
+   "n_admissible": 215,
+   "span_mm": [
+    -5.876796822832341,
+    9.705865523555095
+   ],
+   "single_detector_v3": {
+    "n_cells": 12,
+    "n_different": 11,
+    "n_no_rmse_best": 1
+   },
+   "widths": {
+    "5": {
+     "n_probes": 212,
+     "elements_min": 3,
+     "elements_max": 5,
+     "n_at_iteration_limit": 1954,
+     "max_recheck_shift_mm": 0.0,
+     "cells": {
+      "direct+10us": {
+       "R1_rms": {
+        "crb_best_centre": 484,
+        "rmse_best_centre": null,
+        "same": null,
+        "distance_mm": null,
+        "apertures_overlap": null,
+        "rmse_regret": null,
+        "crb_best_saturated": true,
+        "n_excluded_saturated": 212,
+        "crb_at_crb_best_mm": 0.01653917557686225,
+        "rmse_at_crb_best_mm": 2.588256738843508,
+        "rmse_best_mm": null
+       },
+       "S1_fat_1445": {
+        "crb_best_centre": 484,
+        "rmse_best_centre": 439,
+        "same": false,
+        "distance_mm": 45.22874814652456,
+        "apertures_overlap": false,
+        "rmse_regret": 2.228640574005833,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 128,
+        "crb_at_crb_best_mm": 0.01653917557686225,
+        "rmse_at_crb_best_mm": 4.318449174004656,
+        "rmse_best_mm": 1.3375441071926684
+       },
+       "S2_bone_minus19": {
+        "crb_best_centre": 484,
+        "rmse_best_centre": 475,
+        "same": false,
+        "distance_mm": 8.69140999999999,
+        "apertures_overlap": false,
+        "rmse_regret": 0.06329247024446327,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.01653917557686225,
+        "rmse_at_crb_best_mm": 0.01847680463471318,
+        "rmse_best_mm": 0.01737697308292341
+       },
+       "S3_bone_minus28": {
+        "crb_best_centre": 484,
+        "rmse_best_centre": 474,
+        "same": false,
+        "distance_mm": 9.599976119839157,
+        "apertures_overlap": false,
+        "rmse_regret": 0.24029550653151044,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.01653917557686225,
+        "rmse_at_crb_best_mm": 0.021681280989306485,
+        "rmse_best_mm": 0.01748073815887493
+       }
+      },
+      "direct+30us": {
+       "R1_rms": {
+        "crb_best_centre": 489,
+        "rmse_best_centre": 438,
+        "same": false,
+        "distance_mm": 51.30877294786228,
+        "apertures_overlap": false,
+        "rmse_regret": 1.1108279646988533,
+        "crb_best_saturated": true,
+        "n_excluded_saturated": 206,
+        "crb_at_crb_best_mm": 0.016272265410986315,
+        "rmse_at_crb_best_mm": 2.3715688555648518,
+        "rmse_best_mm": 1.1235254105150145
+       },
+       "S1_fat_1445": {
+        "crb_best_centre": 489,
+        "rmse_best_centre": 438,
+        "same": false,
+        "distance_mm": 51.30877294786228,
+        "apertures_overlap": false,
+        "rmse_regret": 3.0914025470953668,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 130,
+        "crb_at_crb_best_mm": 0.016272265410986315,
+        "rmse_at_crb_best_mm": 4.419058217817009,
+        "rmse_best_mm": 1.0800839484626747
+       },
+       "S2_bone_minus19": {
+        "crb_best_centre": 489,
+        "rmse_best_centre": 474,
+        "same": false,
+        "distance_mm": 14.87729749716436,
+        "apertures_overlap": false,
+        "rmse_regret": 1.118167815741271,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.016272265410986315,
+        "rmse_at_crb_best_mm": 0.03638869725103961,
+        "rmse_best_mm": 0.017179326860041574
+       },
+       "S3_bone_minus28": {
+        "crb_best_centre": 489,
+        "rmse_best_centre": 474,
+        "same": false,
+        "distance_mm": 14.87729749716436,
+        "apertures_overlap": false,
+        "rmse_regret": 2.5928805207433387,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.016272265410986315,
+        "rmse_at_crb_best_mm": 0.06220609715172745,
+        "rmse_best_mm": 0.017313711600645574
+       }
+      },
+      "full": {
+       "R1_rms": {
+        "crb_best_centre": 493,
+        "rmse_best_centre": null,
+        "same": null,
+        "distance_mm": null,
+        "apertures_overlap": null,
+        "rmse_regret": null,
+        "crb_best_saturated": true,
+        "n_excluded_saturated": 212,
+        "crb_at_crb_best_mm": 0.015505177241983343,
+        "rmse_at_crb_best_mm": 2.237100658604409,
+        "rmse_best_mm": null
+       },
+       "S1_fat_1445": {
+        "crb_best_centre": 493,
+        "rmse_best_centre": 633,
+        "same": false,
+        "distance_mm": 138.45828051967138,
+        "apertures_overlap": false,
+        "rmse_regret": 7.389041931220305,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 124,
+        "crb_at_crb_best_mm": 0.015505177241983343,
+        "rmse_at_crb_best_mm": 4.309721543613557,
+        "rmse_best_mm": 0.513732268708144
+       },
+       "S2_bone_minus19": {
+        "crb_best_centre": 493,
+        "rmse_best_centre": 493,
+        "same": true,
+        "distance_mm": 0.0,
+        "apertures_overlap": true,
+        "rmse_regret": 0.0,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.015505177241983343,
+        "rmse_at_crb_best_mm": 0.015523161255796475,
+        "rmse_best_mm": 0.015523161255796475
+       },
+       "S3_bone_minus28": {
+        "crb_best_centre": 493,
+        "rmse_best_centre": 493,
+        "same": true,
+        "distance_mm": 0.0,
+        "apertures_overlap": true,
+        "rmse_regret": 0.0,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.015505177241983343,
+        "rmse_at_crb_best_mm": 0.016679251321302727,
+        "rmse_best_mm": 0.016679251321302727
+       }
+      }
+     },
+     "saturation": {
+      "direct+10us": {
+       "R1_saturated_solves": 509,
+       "R1_probes_with_saturated_draw": 212,
+       "S1_fat_1445": 128,
+       "S2_bone_minus19": 0,
+       "S3_bone_minus28": 0
+      },
+      "direct+30us": {
+       "R1_saturated_solves": 577,
+       "R1_probes_with_saturated_draw": 206,
+       "S1_fat_1445": 130,
+       "S2_bone_minus19": 0,
+       "S3_bone_minus28": 0
+      },
+      "full": {
+       "R1_saturated_solves": 486,
+       "R1_probes_with_saturated_draw": 212,
+       "S1_fat_1445": 124,
+       "S2_bone_minus19": 0,
+       "S3_bone_minus28": 0
+      }
+     },
+     "counts": {
+      "n_cells": 12,
+      "n_no_rmse_best": 2,
+      "n_different": 8,
+      "n_not_overlapping": 8,
+      "n_crb_best_saturated": 3
+     }
+    },
+    "10": {
+     "n_probes": 208,
+     "elements_min": 7,
+     "elements_max": 11,
+     "n_at_iteration_limit": 1961,
+     "max_recheck_shift_mm": 0.0,
+     "cells": {
+      "direct+10us": {
+       "R1_rms": {
+        "crb_best_centre": 473,
+        "rmse_best_centre": null,
+        "same": null,
+        "distance_mm": null,
+        "apertures_overlap": null,
+        "rmse_regret": null,
+        "crb_best_saturated": true,
+        "n_excluded_saturated": 208,
+        "crb_at_crb_best_mm": 0.019033248526464732,
+        "rmse_at_crb_best_mm": 2.884022042878763,
+        "rmse_best_mm": null
+       },
+       "S1_fat_1445": {
+        "crb_best_centre": 473,
+        "rmse_best_centre": 440,
+        "same": false,
+        "distance_mm": 33.03879208654648,
+        "apertures_overlap": false,
+        "rmse_regret": 1.6428988761551624,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 127,
+        "crb_at_crb_best_mm": 0.019033248526464732,
+        "rmse_at_crb_best_mm": 4.037251725769287,
+        "rmse_best_mm": 1.5275846390470307
+       },
+       "S2_bone_minus19": {
+        "crb_best_centre": 473,
+        "rmse_best_centre": 483,
+        "same": false,
+        "distance_mm": 9.599976119839157,
+        "apertures_overlap": true,
+        "rmse_regret": 0.09744968639382057,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.019033248526464732,
+        "rmse_at_crb_best_mm": 0.021141703716144464,
+        "rmse_best_mm": 0.0192643945123492
+       },
+       "S3_bone_minus28": {
+        "crb_best_centre": 473,
+        "rmse_best_centre": 482,
+        "same": false,
+        "distance_mm": 8.734758947216621,
+        "apertures_overlap": true,
+        "rmse_regret": 0.29436641160339305,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.019033248526464732,
+        "rmse_at_crb_best_mm": 0.024969196470901088,
+        "rmse_best_mm": 0.019290670900499157
+       }
+      },
+      "direct+30us": {
+       "R1_rms": {
+        "crb_best_centre": 473,
+        "rmse_best_centre": 440,
+        "same": false,
+        "distance_mm": 33.03879208654648,
+        "apertures_overlap": false,
+        "rmse_regret": 0.8600257254353192,
+        "crb_best_saturated": true,
+        "n_excluded_saturated": 206,
+        "crb_at_crb_best_mm": 0.01871359891480404,
+        "rmse_at_crb_best_mm": 2.7035895914058496,
+        "rmse_best_mm": 1.4535226875817018
+       },
+       "S1_fat_1445": {
+        "crb_best_centre": 473,
+        "rmse_best_centre": 440,
+        "same": false,
+        "distance_mm": 33.03879208654648,
+        "apertures_overlap": false,
+        "rmse_regret": 1.843450561808369,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 129,
+        "crb_at_crb_best_mm": 0.01871359891480404,
+        "rmse_at_crb_best_mm": 3.9896910977517033,
+        "rmse_best_mm": 1.4031160419453017
+       },
+       "S2_bone_minus19": {
+        "crb_best_centre": 473,
+        "rmse_best_centre": 481,
+        "same": false,
+        "distance_mm": 7.870406494345898,
+        "apertures_overlap": true,
+        "rmse_regret": 0.07387018299297221,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.01871359891480404,
+        "rmse_at_crb_best_mm": 0.020557529228896074,
+        "rmse_best_mm": 0.019143402577395715
+       },
+       "S3_bone_minus28": {
+        "crb_best_centre": 473,
+        "rmse_best_centre": 480,
+        "same": false,
+        "distance_mm": 7.007238761613942,
+        "apertures_overlap": true,
+        "rmse_regret": 0.23833841725279847,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.01871359891480404,
+        "rmse_at_crb_best_mm": 0.0239884954985164,
+        "rmse_best_mm": 0.01937151845109826
+       }
+      },
+      "full": {
+       "R1_rms": {
+        "crb_best_centre": 485,
+        "rmse_best_centre": null,
+        "same": null,
+        "distance_mm": null,
+        "apertures_overlap": null,
+        "rmse_regret": null,
+        "crb_best_saturated": true,
+        "n_excluded_saturated": 208,
+        "crb_at_crb_best_mm": 0.017828561709590053,
+        "rmse_at_crb_best_mm": 2.3306681392596142,
+        "rmse_best_mm": null
+       },
+       "S1_fat_1445": {
+        "crb_best_centre": 485,
+        "rmse_best_centre": 440,
+        "same": false,
+        "distance_mm": 44.402813686402936,
+        "apertures_overlap": false,
+        "rmse_regret": 1.039891322111591,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 123,
+        "crb_at_crb_best_mm": 0.017828561709590053,
+        "rmse_at_crb_best_mm": 3.962062972752336,
+        "rmse_best_mm": 1.9422912043426956
+       },
+       "S2_bone_minus19": {
+        "crb_best_centre": 485,
+        "rmse_best_centre": 472,
+        "same": false,
+        "distance_mm": 12.291509898145156,
+        "apertures_overlap": false,
+        "rmse_regret": 0.3017573117232297,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.017828561709590053,
+        "rmse_at_crb_best_mm": 0.023359136879256552,
+        "rmse_best_mm": 0.01794431010211449
+       },
+       "S3_bone_minus28": {
+        "crb_best_centre": 485,
+        "rmse_best_centre": 472,
+        "same": false,
+        "distance_mm": 12.291509898145156,
+        "apertures_overlap": false,
+        "rmse_regret": 0.7493901118835447,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.017828561709590053,
+        "rmse_at_crb_best_mm": 0.03140878837945326,
+        "rmse_best_mm": 0.017954136225016067
+       }
+      }
+     },
+     "saturation": {
+      "direct+10us": {
+       "R1_saturated_solves": 542,
+       "R1_probes_with_saturated_draw": 208,
+       "S1_fat_1445": 127,
+       "S2_bone_minus19": 0,
+       "S3_bone_minus28": 0
+      },
+      "direct+30us": {
+       "R1_saturated_solves": 577,
+       "R1_probes_with_saturated_draw": 206,
+       "S1_fat_1445": 129,
+       "S2_bone_minus19": 0,
+       "S3_bone_minus28": 0
+      },
+      "full": {
+       "R1_saturated_solves": 463,
+       "R1_probes_with_saturated_draw": 208,
+       "S1_fat_1445": 123,
+       "S2_bone_minus19": 0,
+       "S3_bone_minus28": 0
+      }
+     },
+     "counts": {
+      "n_cells": 12,
+      "n_no_rmse_best": 2,
+      "n_different": 10,
+      "n_not_overlapping": 6,
+      "n_crb_best_saturated": 3
+     }
+    },
+    "20": {
+     "n_probes": 199,
+     "elements_min": 15,
+     "elements_max": 21,
+     "n_at_iteration_limit": 1627,
+     "max_recheck_shift_mm": 0.0,
+     "cells": {
+      "direct+10us": {
+       "R1_rms": {
+        "crb_best_centre": 468,
+        "rmse_best_centre": 496,
+        "same": false,
+        "distance_mm": 27.069242611210434,
+        "apertures_overlap": false,
+        "rmse_regret": 0.00839473805642399,
+        "crb_best_saturated": true,
+        "n_excluded_saturated": 189,
+        "crb_at_crb_best_mm": 0.023082717876375485,
+        "rmse_at_crb_best_mm": 2.4991663716765107,
+        "rmse_best_mm": 2.4783611787715136
+       },
+       "S1_fat_1445": {
+        "crb_best_centre": 468,
+        "rmse_best_centre": 445,
+        "same": false,
+        "distance_mm": 24.35146342905463,
+        "apertures_overlap": false,
+        "rmse_regret": 0.6758709098170521,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 99,
+        "crb_at_crb_best_mm": 0.023082717876375485,
+        "rmse_at_crb_best_mm": 3.6946383557800533,
+        "rmse_best_mm": 2.204607964812386
+       },
+       "S2_bone_minus19": {
+        "crb_best_centre": 468,
+        "rmse_best_centre": 458,
+        "same": false,
+        "distance_mm": 11.332212195320473,
+        "apertures_overlap": true,
+        "rmse_regret": 0.07718921133178758,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.023082717876375485,
+        "rmse_at_crb_best_mm": 0.028747184778372507,
+        "rmse_best_mm": 0.026687219363096665
+       },
+       "S3_bone_minus28": {
+        "crb_best_centre": 468,
+        "rmse_best_centre": 456,
+        "same": false,
+        "distance_mm": 13.066054247595407,
+        "apertures_overlap": true,
+        "rmse_regret": 0.453422992102978,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.023082717876375485,
+        "rmse_at_crb_best_mm": 0.03973506555897093,
+        "rmse_best_mm": 0.027338954849942004
+       }
+      },
+      "direct+30us": {
+       "R1_rms": {
+        "crb_best_centre": 468,
+        "rmse_best_centre": 472,
+        "same": false,
+        "distance_mm": 3.476563999999996,
+        "apertures_overlap": true,
+        "rmse_regret": 0.0688326489380966,
+        "crb_best_saturated": true,
+        "n_excluded_saturated": 168,
+        "crb_at_crb_best_mm": 0.022548475663436138,
+        "rmse_at_crb_best_mm": 2.0687369980096957,
+        "rmse_best_mm": 1.9355106714461061
+       },
+       "S1_fat_1445": {
+        "crb_best_centre": 468,
+        "rmse_best_centre": 445,
+        "same": false,
+        "distance_mm": 24.35146342905463,
+        "apertures_overlap": false,
+        "rmse_regret": 0.5130789836910155,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 99,
+        "crb_at_crb_best_mm": 0.022548475663436138,
+        "rmse_at_crb_best_mm": 3.204828681748133,
+        "rmse_best_mm": 2.1180841954001974
+       },
+       "S2_bone_minus19": {
+        "crb_best_centre": 468,
+        "rmse_best_centre": 461,
+        "same": false,
+        "distance_mm": 7.8704064943458985,
+        "apertures_overlap": true,
+        "rmse_regret": 0.0872142860031746,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.022548475663436138,
+        "rmse_at_crb_best_mm": 0.0264291640223733,
+        "rmse_best_mm": 0.024309066172715953
+       },
+       "S3_bone_minus28": {
+        "crb_best_centre": 468,
+        "rmse_best_centre": 459,
+        "same": false,
+        "distance_mm": 10.465843553806103,
+        "apertures_overlap": true,
+        "rmse_regret": 0.3984013214313782,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.022548475663436138,
+        "rmse_at_crb_best_mm": 0.034944916876282574,
+        "rmse_best_mm": 0.024989190399586858
+       }
+      },
+      "full": {
+       "R1_rms": {
+        "crb_best_centre": 468,
+        "rmse_best_centre": 484,
+        "same": false,
+        "distance_mm": 14.800937895467635,
+        "apertures_overlap": true,
+        "rmse_regret": 0.04500903628903252,
+        "crb_best_saturated": true,
+        "n_excluded_saturated": 171,
+        "crb_at_crb_best_mm": 0.021419563557978024,
+        "rmse_at_crb_best_mm": 1.9617134489452455,
+        "rmse_best_mm": 1.8772215175397462
+       },
+       "S1_fat_1445": {
+        "crb_best_centre": 468,
+        "rmse_best_centre": 445,
+        "same": false,
+        "distance_mm": 24.35146342905463,
+        "apertures_overlap": false,
+        "rmse_regret": 0.5176104898125253,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 88,
+        "crb_at_crb_best_mm": 0.021419563557978024,
+        "rmse_at_crb_best_mm": 3.267964171570069,
+        "rmse_best_mm": 2.153361612553014
+       },
+       "S2_bone_minus19": {
+        "crb_best_centre": 468,
+        "rmse_best_centre": 468,
+        "same": true,
+        "distance_mm": 0.0,
+        "apertures_overlap": true,
+        "rmse_regret": 0.0,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.021419563557978024,
+        "rmse_at_crb_best_mm": 0.02208250085850604,
+        "rmse_best_mm": 0.02208250085850604
+       },
+       "S3_bone_minus28": {
+        "crb_best_centre": 468,
+        "rmse_best_centre": 471,
+        "same": false,
+        "distance_mm": 2.6074230000000114,
+        "apertures_overlap": true,
+        "rmse_regret": 0.08381578123959676,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.021419563557978024,
+        "rmse_at_crb_best_mm": 0.02446925026619355,
+        "rmse_best_mm": 0.022576945906994675
+       }
+      }
+     },
+     "saturation": {
+      "direct+10us": {
+       "R1_saturated_solves": 454,
+       "R1_probes_with_saturated_draw": 189,
+       "S1_fat_1445": 99,
+       "S2_bone_minus19": 0,
+       "S3_bone_minus28": 0
+      },
+      "direct+30us": {
+       "R1_saturated_solves": 437,
+       "R1_probes_with_saturated_draw": 168,
+       "S1_fat_1445": 99,
+       "S2_bone_minus19": 0,
+       "S3_bone_minus28": 0
+      },
+      "full": {
+       "R1_saturated_solves": 450,
+       "R1_probes_with_saturated_draw": 171,
+       "S1_fat_1445": 88,
+       "S2_bone_minus19": 0,
+       "S3_bone_minus28": 0
+      }
+     },
+     "counts": {
+      "n_cells": 12,
+      "n_no_rmse_best": 0,
+      "n_different": 11,
+      "n_not_overlapping": 4,
+      "n_crb_best_saturated": 3
+     }
+    }
+   }
+  },
+  "RIDER-1532432635": {
+   "n_candidates": 886,
+   "n_admissible": 241,
+   "span_mm": [
+    -10.45984661863394,
+    5.423514090657236
+   ],
+   "single_detector_v3": {
+    "n_cells": 12,
+    "n_different": 12,
+    "n_no_rmse_best": 0
+   },
+   "widths": {
+    "5": {
+     "n_probes": 233,
+     "elements_min": 3,
+     "elements_max": 5,
+     "n_at_iteration_limit": 2013,
+     "max_recheck_shift_mm": 0.0018508343934664495,
+     "cells": {
+      "direct+10us": {
+       "R1_rms": {
+        "crb_best_centre": 211,
+        "rmse_best_centre": 88,
+        "same": false,
+        "distance_mm": 121.99616097931897,
+        "apertures_overlap": false,
+        "rmse_regret": 0.03327061082635696,
+        "crb_best_saturated": true,
+        "n_excluded_saturated": 206,
+        "crb_at_crb_best_mm": 0.013438922917663802,
+        "rmse_at_crb_best_mm": 1.8367543078470416,
+        "rmse_best_mm": 1.7776120685152357
+       },
+       "S1_fat_1445": {
+        "crb_best_centre": 211,
+        "rmse_best_centre": 325,
+        "same": false,
+        "distance_mm": 115.17721180065186,
+        "apertures_overlap": false,
+        "rmse_regret": 18.81419220060735,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 24,
+        "crb_at_crb_best_mm": 0.013438922917663802,
+        "rmse_at_crb_best_mm": 0.9017214266418556,
+        "rmse_best_mm": 0.04550886644847504
+       },
+       "S2_bone_minus19": {
+        "crb_best_centre": 211,
+        "rmse_best_centre": 158,
+        "same": false,
+        "distance_mm": 54.4614434394741,
+        "apertures_overlap": false,
+        "rmse_regret": 23.409539932127494,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.013438922917663802,
+        "rmse_at_crb_best_mm": 0.7019111223205812,
+        "rmse_best_mm": 0.028755606384728932
+       },
+       "S3_bone_minus28": {
+        "crb_best_centre": 211,
+        "rmse_best_centre": 160,
+        "same": false,
+        "distance_mm": 52.7547919106633,
+        "apertures_overlap": false,
+        "rmse_regret": 24.585503167046205,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.013438922917663802,
+        "rmse_at_crb_best_mm": 1.2445830536947848,
+        "rmse_best_mm": 0.04864407182336721
+       }
+      },
+      "direct+30us": {
+       "R1_rms": {
+        "crb_best_centre": 211,
+        "rmse_best_centre": 176,
+        "same": false,
+        "distance_mm": 36.55406474377543,
+        "apertures_overlap": false,
+        "rmse_regret": 0.34618116425364387,
+        "crb_best_saturated": true,
+        "n_excluded_saturated": 175,
+        "crb_at_crb_best_mm": 0.013151030675448585,
+        "rmse_at_crb_best_mm": 1.7648469575010983,
+        "rmse_best_mm": 1.3110025636702272
+       },
+       "S1_fat_1445": {
+        "crb_best_centre": 211,
+        "rmse_best_centre": 326,
+        "same": false,
+        "distance_mm": 116.0691021074921,
+        "apertures_overlap": false,
+        "rmse_regret": 30.967230431943957,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 15,
+        "crb_at_crb_best_mm": 0.013151030675448585,
+        "rmse_at_crb_best_mm": 0.8507328364718645,
+        "rmse_best_mm": 0.026612653801304946
+       },
+       "S2_bone_minus19": {
+        "crb_best_centre": 211,
+        "rmse_best_centre": 158,
+        "same": false,
+        "distance_mm": 54.4614434394741,
+        "apertures_overlap": false,
+        "rmse_regret": 24.896104631392067,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.013151030675448585,
+        "rmse_at_crb_best_mm": 0.6715870871483907,
+        "rmse_best_mm": 0.025933903832558346
+       },
+       "S3_bone_minus28": {
+        "crb_best_centre": 211,
+        "rmse_best_centre": 174,
+        "same": false,
+        "distance_mm": 38.19444484620139,
+        "apertures_overlap": false,
+        "rmse_regret": 47.37028379964146,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.013151030675448585,
+        "rmse_at_crb_best_mm": 1.1671199068570033,
+        "rmse_best_mm": 0.024128862085891965
+       }
+      },
+      "full": {
+       "R1_rms": {
+        "crb_best_centre": 256,
+        "rmse_best_centre": 102,
+        "same": false,
+        "distance_mm": 142.53162830726376,
+        "apertures_overlap": false,
+        "rmse_regret": 0.890695716348743,
+        "crb_best_saturated": true,
+        "n_excluded_saturated": 155,
+        "crb_at_crb_best_mm": 0.012465952066053368,
+        "rmse_at_crb_best_mm": 1.7287895389882195,
+        "rmse_best_mm": 0.9143668777791532
+       },
+       "S1_fat_1445": {
+        "crb_best_centre": 256,
+        "rmse_best_centre": 176,
+        "same": false,
+        "distance_mm": 79.094434431425,
+        "apertures_overlap": false,
+        "rmse_regret": 46.69274193998105,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 12,
+        "crb_at_crb_best_mm": 0.012465952066053368,
+        "rmse_at_crb_best_mm": 0.8527132809393769,
+        "rmse_best_mm": 0.01787930922513271
+       },
+       "S2_bone_minus19": {
+        "crb_best_centre": 256,
+        "rmse_best_centre": 158,
+        "same": false,
+        "distance_mm": 94.8153534003719,
+        "apertures_overlap": false,
+        "rmse_regret": 9.950165110961562,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.012465952066053368,
+        "rmse_at_crb_best_mm": 0.2157119047609816,
+        "rmse_best_mm": 0.0196994202895667
+       },
+       "S3_bone_minus28": {
+        "crb_best_centre": 256,
+        "rmse_best_centre": 160,
+        "same": false,
+        "distance_mm": 93.30115173565696,
+        "apertures_overlap": false,
+        "rmse_regret": 13.640900283529481,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.012465952066053368,
+        "rmse_at_crb_best_mm": 0.31048092821963574,
+        "rmse_best_mm": 0.021206409592784147
+       }
+      }
+     },
+     "saturation": {
+      "direct+10us": {
+       "R1_saturated_solves": 779,
+       "R1_probes_with_saturated_draw": 206,
+       "S1_fat_1445": 24,
+       "S2_bone_minus19": 0,
+       "S3_bone_minus28": 0
+      },
+      "direct+30us": {
+       "R1_saturated_solves": 638,
+       "R1_probes_with_saturated_draw": 175,
+       "S1_fat_1445": 15,
+       "S2_bone_minus19": 0,
+       "S3_bone_minus28": 0
+      },
+      "full": {
+       "R1_saturated_solves": 500,
+       "R1_probes_with_saturated_draw": 155,
+       "S1_fat_1445": 12,
+       "S2_bone_minus19": 0,
+       "S3_bone_minus28": 0
+      }
+     },
+     "counts": {
+      "n_cells": 12,
+      "n_no_rmse_best": 0,
+      "n_different": 12,
+      "n_not_overlapping": 12,
+      "n_crb_best_saturated": 3
+     }
+    },
+    "10": {
+     "n_probes": 223,
+     "elements_min": 6,
+     "elements_max": 11,
+     "n_at_iteration_limit": 1904,
+     "max_recheck_shift_mm": 0.04239345489305604,
+     "cells": {
+      "direct+10us": {
+       "R1_rms": {
+        "crb_best_centre": 208,
+        "rmse_best_centre": 90,
+        "same": false,
+        "distance_mm": 117.38352006776927,
+        "apertures_overlap": false,
+        "rmse_regret": -0.17252170767895747,
+        "crb_best_saturated": true,
+        "n_excluded_saturated": 201,
+        "crb_at_crb_best_mm": 0.014490094321462636,
+        "rmse_at_crb_best_mm": 1.8173084591495372,
+        "rmse_best_mm": 2.196200765644331
+       },
+       "S1_fat_1445": {
+        "crb_best_centre": 208,
+        "rmse_best_centre": 315,
+        "same": false,
+        "distance_mm": 108.03020381761834,
+        "apertures_overlap": false,
+        "rmse_regret": 13.324515706440302,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 19,
+        "crb_at_crb_best_mm": 0.014490094321462636,
+        "rmse_at_crb_best_mm": 0.977821575763138,
+        "rmse_best_mm": 0.06826210364120788
+       },
+       "S2_bone_minus19": {
+        "crb_best_centre": 208,
+        "rmse_best_centre": 172,
+        "same": false,
+        "distance_mm": 37.60546275246841,
+        "apertures_overlap": false,
+        "rmse_regret": 24.464986731964768,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.014490094321462636,
+        "rmse_at_crb_best_mm": 0.7673668843494335,
+        "rmse_best_mm": 0.030134195333634355
+       },
+       "S3_bone_minus28": {
+        "crb_best_centre": 208,
+        "rmse_best_centre": 174,
+        "same": false,
+        "distance_mm": 35.36499500547723,
+        "apertures_overlap": false,
+        "rmse_regret": 70.42837322950656,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.014490094321462636,
+        "rmse_at_crb_best_mm": 1.3418975061582232,
+        "rmse_best_mm": 0.018786617215074623
+       }
+      },
+      "direct+30us": {
+       "R1_rms": {
+        "crb_best_centre": 208,
+        "rmse_best_centre": 107,
+        "same": false,
+        "distance_mm": 101.51242138448313,
+        "apertures_overlap": false,
+        "rmse_regret": 0.2085379445018487,
+        "crb_best_saturated": true,
+        "n_excluded_saturated": 171,
+        "crb_at_crb_best_mm": 0.01420969513347807,
+        "rmse_at_crb_best_mm": 1.7494393189026507,
+        "rmse_best_mm": 1.447566728758159
+       },
+       "S1_fat_1445": {
+        "crb_best_centre": 208,
+        "rmse_best_centre": 325,
+        "same": false,
+        "distance_mm": 117.34333720316626,
+        "apertures_overlap": false,
+        "rmse_regret": 8.528550693200682,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 11,
+        "crb_at_crb_best_mm": 0.01420969513347807,
+        "rmse_at_crb_best_mm": 0.9109763625676786,
+        "rmse_best_mm": 0.09560492376009783
+       },
+       "S2_bone_minus19": {
+        "crb_best_centre": 208,
+        "rmse_best_centre": 330,
+        "same": false,
+        "distance_mm": 121.67617726636855,
+        "apertures_overlap": false,
+        "rmse_regret": 27.91976102946552,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.01420969513347807,
+        "rmse_at_crb_best_mm": 0.7308098649987408,
+        "rmse_best_mm": 0.025270259469092414
+       },
+       "S3_bone_minus28": {
+        "crb_best_centre": 208,
+        "rmse_best_centre": 119,
+        "same": false,
+        "distance_mm": 89.61953075059506,
+        "apertures_overlap": false,
+        "rmse_regret": 22.798019844239676,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.01420969513347807,
+        "rmse_at_crb_best_mm": 1.2627519015018729,
+        "rmse_best_mm": 0.0530612172679368
+       }
+      },
+      "full": {
+       "R1_rms": {
+        "crb_best_centre": 208,
+        "rmse_best_centre": 108,
+        "same": false,
+        "distance_mm": 100.127841126323,
+        "apertures_overlap": false,
+        "rmse_regret": 0.6332771919072937,
+        "crb_best_saturated": true,
+        "n_excluded_saturated": 147,
+        "crb_at_crb_best_mm": 0.013728498361135438,
+        "rmse_at_crb_best_mm": 1.6059209832901846,
+        "rmse_best_mm": 0.9832507251355397
+       },
+       "S1_fat_1445": {
+        "crb_best_centre": 208,
+        "rmse_best_centre": 325,
+        "same": false,
+        "distance_mm": 117.34333720316626,
+        "apertures_overlap": false,
+        "rmse_regret": 31.192197815575092,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 8,
+        "crb_at_crb_best_mm": 0.013728498361135438,
+        "rmse_at_crb_best_mm": 0.7507817096758078,
+        "rmse_best_mm": 0.023321853138979155
+       },
+       "S2_bone_minus19": {
+        "crb_best_centre": 208,
+        "rmse_best_centre": 173,
+        "same": false,
+        "distance_mm": 36.48519221016161,
+        "apertures_overlap": false,
+        "rmse_regret": 37.63791365421796,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.013728498361135438,
+        "rmse_at_crb_best_mm": 0.6665263099722447,
+        "rmse_best_mm": 0.017250577138744717
+       },
+       "S3_bone_minus28": {
+        "crb_best_centre": 208,
+        "rmse_best_centre": 174,
+        "same": false,
+        "distance_mm": 35.36499500547723,
+        "apertures_overlap": false,
+        "rmse_regret": 27.597305383059243,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.013728498361135438,
+        "rmse_at_crb_best_mm": 1.1441106953106257,
+        "rmse_best_mm": 0.040007639880238
+       }
+      }
+     },
+     "saturation": {
+      "direct+10us": {
+       "R1_saturated_solves": 742,
+       "R1_probes_with_saturated_draw": 201,
+       "S1_fat_1445": 19,
+       "S2_bone_minus19": 0,
+       "S3_bone_minus28": 0
+      },
+      "direct+30us": {
+       "R1_saturated_solves": 603,
+       "R1_probes_with_saturated_draw": 171,
+       "S1_fat_1445": 11,
+       "S2_bone_minus19": 0,
+       "S3_bone_minus28": 0
+      },
+      "full": {
+       "R1_saturated_solves": 472,
+       "R1_probes_with_saturated_draw": 147,
+       "S1_fat_1445": 8,
+       "S2_bone_minus19": 0,
+       "S3_bone_minus28": 0
+      }
+     },
+     "counts": {
+      "n_cells": 12,
+      "n_no_rmse_best": 0,
+      "n_different": 12,
+      "n_not_overlapping": 12,
+      "n_crb_best_saturated": 3
+     }
+    },
+    "20": {
+     "n_probes": 204,
+     "elements_min": 13,
+     "elements_max": 21,
+     "n_at_iteration_limit": 1658,
+     "max_recheck_shift_mm": 0.010267619589279464,
+     "cells": {
+      "direct+10us": {
+       "R1_rms": {
+        "crb_best_centre": 203,
+        "rmse_best_centre": 84,
+        "same": false,
+        "distance_mm": 118.8528009446932,
+        "apertures_overlap": false,
+        "rmse_regret": 0.012881751089172777,
+        "crb_best_saturated": true,
+        "n_excluded_saturated": 192,
+        "crb_at_crb_best_mm": 0.016707532375590885,
+        "rmse_at_crb_best_mm": 1.8331362286073387,
+        "rmse_best_mm": 1.8098225450662224
+       },
+       "S1_fat_1445": {
+        "crb_best_centre": 203,
+        "rmse_best_centre": 316,
+        "same": false,
+        "distance_mm": 112.70207037234144,
+        "apertures_overlap": false,
+        "rmse_regret": 23.365267540907144,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 13,
+        "crb_at_crb_best_mm": 0.016707532375590885,
+        "rmse_at_crb_best_mm": 1.1782341495544597,
+        "rmse_best_mm": 0.048357119312410914
+       },
+       "S2_bone_minus19": {
+        "crb_best_centre": 203,
+        "rmse_best_centre": 312,
+        "same": false,
+        "distance_mm": 107.85544467841436,
+        "apertures_overlap": false,
+        "rmse_regret": 22.030740200475847,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.016707532375590885,
+        "rmse_at_crb_best_mm": 0.8697208465392983,
+        "rmse_best_mm": 0.03776347781133533
+       },
+       "S3_bone_minus28": {
+        "crb_best_centre": 203,
+        "rmse_best_centre": 173,
+        "same": false,
+        "distance_mm": 31.965602322052774,
+        "apertures_overlap": false,
+        "rmse_regret": 39.833209078130565,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.016707532375590885,
+        "rmse_at_crb_best_mm": 1.4620929533841946,
+        "rmse_best_mm": 0.03580646700058805
+       }
+      },
+      "direct+30us": {
+       "R1_rms": {
+        "crb_best_centre": 203,
+        "rmse_best_centre": 107,
+        "same": false,
+        "distance_mm": 97.53841039795516,
+        "apertures_overlap": false,
+        "rmse_regret": 0.3182608002634508,
+        "crb_best_saturated": true,
+        "n_excluded_saturated": 157,
+        "crb_at_crb_best_mm": 0.016442585063781906,
+        "rmse_at_crb_best_mm": 1.760208858916223,
+        "rmse_best_mm": 1.3352508536736054
+       },
+       "S1_fat_1445": {
+        "crb_best_centre": 203,
+        "rmse_best_centre": 320,
+        "same": false,
+        "distance_mm": 116.83584902404036,
+        "apertures_overlap": false,
+        "rmse_regret": 7.7709374102923,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 5,
+        "crb_at_crb_best_mm": 0.016442585063781906,
+        "rmse_at_crb_best_mm": 1.0856813022699137,
+        "rmse_best_mm": 0.12378167252634999
+       },
+       "S2_bone_minus19": {
+        "crb_best_centre": 203,
+        "rmse_best_centre": 172,
+        "same": false,
+        "distance_mm": 33.08686314335497,
+        "apertures_overlap": false,
+        "rmse_regret": 45.23964691100914,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.016442585063781906,
+        "rmse_at_crb_best_mm": 0.8289363035485056,
+        "rmse_best_mm": 0.017926960064029926
+       },
+       "S3_bone_minus28": {
+        "crb_best_centre": 203,
+        "rmse_best_centre": 174,
+        "same": false,
+        "distance_mm": 30.844353620978893,
+        "apertures_overlap": false,
+        "rmse_regret": 72.64173524857978,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.016442585063781906,
+        "rmse_at_crb_best_mm": 1.3883814193710917,
+        "rmse_best_mm": 0.018853187186377
+       }
+      },
+      "full": {
+       "R1_rms": {
+        "crb_best_centre": 203,
+        "rmse_best_centre": 87,
+        "same": false,
+        "distance_mm": 116.36127726273553,
+        "apertures_overlap": false,
+        "rmse_regret": 1.1130746395385551,
+        "crb_best_saturated": true,
+        "n_excluded_saturated": 129,
+        "crb_at_crb_best_mm": 0.01581738648536305,
+        "rmse_at_crb_best_mm": 1.63641732503657,
+        "rmse_best_mm": 0.7744247621058593
+       },
+       "S1_fat_1445": {
+        "crb_best_centre": 203,
+        "rmse_best_centre": 321,
+        "same": false,
+        "distance_mm": 117.68311843682605,
+        "apertures_overlap": false,
+        "rmse_regret": 29.882607103318275,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.01581738648536305,
+        "rmse_at_crb_best_mm": 0.8817720642078769,
+        "rmse_best_mm": 0.02855238423549844
+       },
+       "S2_bone_minus19": {
+        "crb_best_centre": 203,
+        "rmse_best_centre": 172,
+        "same": false,
+        "distance_mm": 33.08686314335497,
+        "apertures_overlap": false,
+        "rmse_regret": 36.52395412380698,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.01581738648536305,
+        "rmse_at_crb_best_mm": 0.7668551111434516,
+        "rmse_best_mm": 0.02043641532588172
+       },
+       "S3_bone_minus28": {
+        "crb_best_centre": 203,
+        "rmse_best_centre": 160,
+        "same": false,
+        "distance_mm": 45.587097456913234,
+        "apertures_overlap": false,
+        "rmse_regret": 61.22228548261756,
+        "crb_best_saturated": false,
+        "n_excluded_saturated": 0,
+        "crb_at_crb_best_mm": 0.01581738648536305,
+        "rmse_at_crb_best_mm": 1.2864100997626509,
+        "rmse_best_mm": 0.02067442701252147
+       }
+      }
+     },
+     "saturation": {
+      "direct+10us": {
+       "R1_saturated_solves": 644,
+       "R1_probes_with_saturated_draw": 192,
+       "S1_fat_1445": 13,
+       "S2_bone_minus19": 0,
+       "S3_bone_minus28": 0
+      },
+      "direct+30us": {
+       "R1_saturated_solves": 523,
+       "R1_probes_with_saturated_draw": 157,
+       "S1_fat_1445": 5,
+       "S2_bone_minus19": 0,
+       "S3_bone_minus28": 0
+      },
+      "full": {
+       "R1_saturated_solves": 422,
+       "R1_probes_with_saturated_draw": 129,
+       "S1_fat_1445": 0,
+       "S2_bone_minus19": 0,
+       "S3_bone_minus28": 0
+      }
+     },
+     "counts": {
+      "n_cells": 12,
+      "n_no_rmse_best": 0,
+      "n_different": 12,
+      "n_not_overlapping": 12,
+      "n_crb_best_saturated": 3
+     }
+    }
+   }
+  }
+ }
+}

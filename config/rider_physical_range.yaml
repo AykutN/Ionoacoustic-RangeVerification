@@ -1,0 +1,46 @@
+schema_version: 1
+subject: RIDER-1346917136
+nominal_energy_mev: 89.25
+histories_per_case: 1000000
+
+topas:
+  threads: 12
+  energy_spread: 0.7
+  beam_cutoff_cm: 0.4
+  scorer: DoseToMedium
+
+templates:
+  - {id: template_e87p25, energy_mev: 87.25, seed: 872501}
+  - {id: template_e88p25, energy_mev: 88.25, seed: 882502}
+  - {id: template_e89p25, energy_mev: 89.25, seed: 892503}
+  - {id: template_e90p25, energy_mev: 90.25, seed: 902504}
+  - {id: template_e91p25, energy_mev: 91.25, seed: 912505}
+
+truth:
+  - {id: truth_e88p75, energy_mev: 88.75, seed: 887511}
+  - {id: truth_e89p75, energy_mev: 89.75, seed: 897512}
+
+analysis:
+  transverse_half_window_voxels: 15
+  acoustic_dx_mm: 1.25
+  attenuation_enabled: true
+  attenuation_cfl: 0.15
+  snr_db: [20.0, 30.0, 40.0]
+  monte_carlo_repetitions: 400
+  bootstrap_repetitions: 2000
+  random_seed: 20260716
+  clinical_tolerance_mm: 1.5
+
+joint_representative:
+  template_bone_speeds_m_s: [2400.0, 3000.0, 3200.0]
+  template_lung_speeds_m_s: [450.0, 593.5, 750.0]
+  truth_bone_speed_m_s: 3085.0
+  truth_lung_speed_m_s: 588.0
+  truth_case: truth_e89p75
+  snr_db: 30.0
+  monte_carlo_repetitions: 80
+  placements:
+    clustered: [4, 8, 15, 22]
+    spread: [0, 35, 69, 89]
+    diverse-path: [88, 20, 85, 55]
+    out-of-plane-diverse: [0, 85, 20, 88]

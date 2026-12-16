@@ -1,0 +1,106 @@
+schema_version: 1
+nominal_scenario: nominal
+
+# All scenarios vary sound speed only. Density, p0, dose, geometry, sensors, pulse,
+# grid, PML and noise are held fixed by the RIDER uncertainty runner.
+bone_model:
+  kind: pichardo_270khz_density_scaled
+  table_source: config/acoustic_evidence.yaml:bone_cortical_soundspeed.table9_c_vs_density_m_s.270kHz
+  reference_density_kg_m3: 2170.0
+  reference_table_speed_m_s: 2683.69
+  tabulated_density_support_kg_m3: [1200.0, 2600.0]
+  measured_density_support_kg_m3: [1690.0, 2170.0]
+  provenance: proxy
+  caveat: Pichardo measured fresh human skull, not ribs; the density dependence is transferred to ribs as a proxy.
+
+lung_model:
+  kind: density_interpolated_cross_species_band
+  density_source: ct_hu
+  interpolation_density_support_kg_m3: [350.0, 720.0]
+  low:
+    density_kg_m3: [350.0, 430.0, 540.0, 640.0, 720.0]
+    sound_speed_m_s: [583.0, 640.0, 733.0, 842.0, 948.0]
+    source: Pedersen and Ozcan 1986 values summarized in Oelze et al. 2008 Table I
+    frequency_hz: [10000.0, 800000.0]
+  high:
+    density_kg_m3: [350.0, 400.0, 450.0, 500.0, 700.0]
+    sound_speed_m_s: [604.0, 644.0, 697.0, 787.0, 976.0]
+    source: Dunn 1986 Table I, lowest measured frequency
+    frequency_hz: 1000000.0
+  provenance: proxy
+  caveat: Both branches are ex-vivo animal measurements; they bound a model family and are not human patient ground truth.
+
+attenuation_model:
+  kind: spatial_alpha_shared_power_law
+  alpha_power_y: 1.45
+  alpha_mode: null
+  convention: k-Wave alpha_coeff in dB/(MHz^y cm)
+  purpose: attenuation-only ablation; sound speed, density, p0 and dimensionality remain unchanged
+  solver_limitation: k-Wave requires one global alpha_power, so tissue-specific measured exponents cannot be represented in one run
+  materials:
+    external_coupling:
+      kind: constant
+      alpha_coeff_db_cm_mhz: 0.0
+      provenance: simulation_construct
+      caveat: ideal lossless water/gel coupling placeholder
+    internal_free_air:
+      kind: constant
+      alpha_coeff_db_cm_mhz: 0.0
+      provenance: provisional_placeholder
+      caveat: no air absorption model is introduced in this one-relaxation slice
+    soft_tissue:
+      kind: constant
+      alpha_coeff_db_cm_mhz_y: 0.83
+      source: Patterson and Miller 2020 power-law all-measurements fit
+      doi: 10.1016/j.ultrasmedbio.2020.01.031
+      measured_frequency_mhz: [1.6, 5.0]
+      provenance: measured_bulk_human_chestwall_proxy
+      caveat: bulk intercostal chest-wall coefficient applied as a soft-tissue placeholder, not an intrinsic local tissue value
+    lung_parenchyma:
+      kind: dunn_1mhz_density_interpolated
+      source: config/acoustic_evidence.yaml:lung_attenuation.table1_amplitude_attenuation_np_cm
+      doi: 10.1121/1.393818
+      measured_frequency_mhz: 1.0
+      measured_density_support_kg_m3: [350.0, 700.0]
+      provenance: measured_canine_out_of_band_proxy
+      caveat: extrapolated below 1 MHz and transferred from canine lung
+    bone:
+      kind: pichardo_270khz_density_interpolated
+      source: config/acoustic_evidence.yaml:bone_cortical_attenuation.table10_alpha_vs_density_np_m.270kHz
+      doi: 10.1088/0031-9155/56/1/014
+      measured_frequency_mhz: 0.27
+      measured_density_support_kg_m3: [1690.0, 2170.0]
+      provenance: measured_human_skull_rib_proxy
+      caveat: fresh human calvarium transferred to ribs; the shared Patterson power is a placeholder around the 270 kHz anchor
+
+scenarios:
+  nominal:
+    description: Frozen nominal map; density-dependent Pichardo rib proxy capped at 2400 m/s and midpoint lung proxy.
+    bone_reference_speed_m_s: 2400.0
+    lung_branch: midpoint
+    changed_parameter: none
+  bone_c_2400:
+    description: Explicit Chen-anchor control; numerically identical to the frozen nominal bone branch.
+    bone_reference_speed_m_s: 2400.0
+    lung_branch: midpoint
+    changed_parameter: bone_sound_speed_control
+  bone_c_3000:
+    description: Bone sound-speed sensitivity; preserves Pichardo density dependence.
+    bone_reference_speed_m_s: 3000.0
+    lung_branch: midpoint
+    changed_parameter: bone_sound_speed
+  bone_c_3170:
+    description: Upper verified bone-speed branch; preserves Pichardo density dependence.
+    bone_reference_speed_m_s: 3170.0
+    lung_branch: midpoint
+    changed_parameter: bone_sound_speed
+  lung_c_low:
+    description: Low-frequency Pedersen/Ozcan lung proxy summarized by Oelze 2008.
+    bone_reference_speed_m_s: 2400.0
+    lung_branch: low
+    changed_parameter: lung_sound_speed
+  lung_c_high:
+    description: Dunn 1986 1 MHz lung proxy.
+    bone_reference_speed_m_s: 2400.0
+    lung_branch: high
+    changed_parameter: lung_sound_speed

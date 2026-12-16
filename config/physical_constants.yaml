@@ -1,0 +1,137 @@
+# Every constant here needs a cited source. Placeholders marked TODO(cite).
+water:
+  sound_speed_m_s: 1500.0        # TODO(cite): standard soft-tissue/water value
+  density_kg_m3: 1000.0          # TODO(cite)
+  grueneisen: 0.11               # TODO(cite): Grueneisen of water ~0.11 (RT) to ~0.2 (body temp)
+proton_range_energy:             # Bortfeld 1997, Med Phys 24(12):2024, water
+  alpha_cm_MeV_p: 0.0022         # TODO(cite): R0 = alpha * E^p
+  p_exponent: 1.77               # TODO(cite)
+bortfeld:
+  epsilon: 0.0                   # low-energy tail fraction; 0 for slice
+  sigma_mono_frac: 0.012         # range straggling sigma as fraction of R0; TODO(cite)
+
+# Cortical bone acoustic properties.
+#
+# SUPERSEDES a prior version of this file sourced to Jones KC et al. 2018 (Phys
+# Med Biol 63(2):025018) Table 1. That citation chain was partly unverifiable
+# (a table column whose own footnote pointed to a *different* quantity than the
+# text implied -- see git history for the full prior discussion) and, more
+# fundamentally, Jones et al. 2018 explicitly avoided modeling bone directly in
+# the acoustic path ("acoustic simulations with bone were avoided here")
+# because they judged bone acoustic properties poorly characterized. Rebuilt
+# here from first-party experimental measurements instead.
+#
+# Primary source: Chen Y, Kasamatsu K, Kuriyama Y, Uesugi T, Ishi Y, Murakami
+# T, Hidani S, Caulfield M, Unlu MB, Rohringer W, Matsuura T. "Accuracy
+# verification of protoacoustic measurements in a heterogeneous phantom by an
+# optical hydrophone." Med Phys. 2025;52(3):1893-1902. doi:10.1002/mp.17575.
+# (Received/accepted 2024; this project's own group is a co-author, so this is
+# first-party experimental data, not a third-party literature citation.)
+# Table 1 ("Properties of materials used in the simulation"), "Bone plate"
+# column, measured by the pulsed-echo method on the physical bone plate used in
+# their proton-beam experiment:
+# - sound_speed_m_s = 2400.0: Table 1 "Sound speed (m/s)" row, bone-plate
+#   column, verbatim.
+# - grueneisen = 3.28: Table 1 "Gruneisen constant" row, bone-plate column,
+#   verbatim.
+# - density_kg_m3 = 1800.0 (i.e. 1.8 g/cm^3): Table 1's "Density (g/cm3)" row,
+#   bone-plate column, verbatim -- this is the value paired with the SAME
+#   table's acoustic sound-speed measurement (2400 m/s), both from the
+#   pulsed-echo acoustic characterization of the physical plate. The paper's
+#   body text separately says "the density was set to 1.76 g/cm3 to reproduce
+#   the measured relative stopping power" -- but that value was tuned to match
+#   proton stopping power (an electronic-stopping/dosimetry quantity), not an
+#   acoustic one, so it is not the right pairing for acoustic impedance
+#   Z = rho*c here. We take the table's acoustic value (1.8 g/cm3) as primary
+#   since this project's simulation is acoustic, not dosimetric; 1.76 g/cm3
+#   (1760 kg/m3) is documented as the alternate (dosimetry-tuned) reading. This
+#   ~2% spread is far smaller than the cross-study sound-speed disagreement
+#   (see config/acoustic_uncertainty.yaml) and does not change which
+#   qualitative regime (thin-slab vs thick-slab) the simulation is in.
+#
+# Independent cross-checks (NOT folded into the single point-estimate above --
+# see config/acoustic_uncertainty.yaml for the full disagreeing-measurement
+# range this project treats as first-class uncertainty, per Stage 4 planning):
+# - Gupta S, Haiat G, Laporte C, Belanger P. "Effect of the Acoustic Impedance
+#   Mismatch at the Bone-Soft Tissue Interface as a Function of Frequency in
+#   Transcranial Ultrasound: A Simulation and In Vitro Experimental Study."
+#   IEEE Trans Ultrason Ferroelectr Freq Control. 2021;68(5):1653-1663 (online
+#   2020-12-11). doi:10.1109/TUFFC.2020.3043893. Ceramic bone-mimicking
+#   phantom plate: vl=3000 m/s, rho=2100 kg/m^3, total attenuation 30 dB/cm at
+#   2.25 MHz (verbatim, Sec. II.B / experimental setup).
+# - Mast TD, Johnstone DA, Dumoulin CL, Lamba MA, Patch SK. "Reconstruction of
+#   thermoacoustic emission sources induced by proton irradiation using
+#   numerical time reversal." Phys Med Biol. 2023;68(2). doi:10.1088/1361-6560/
+#   acabfc. States "vbone = 3.17 mm/us" (i.e. 3170 m/s) for a cortical bone
+#   specimen, itself citing Patch et al. 2019 (below) as the origin of that
+#   number -- verified verbatim in the PDF, not assumed from the citation name.
+# - Patch SK, Santiago-Gonzalez D, Mustapha B. "Thermoacoustic range
+#   verification in the presence of acoustic heterogeneity and soundspeed
+#   errors." Med Phys. 2019;46(1):318-327 (accepted/published online 2018).
+#   doi:10.1002/mp.13256. States "the (amplitude) reflection coefficient
+#   between bone and water/soft tissue is approximately Rbone~0.6" (Discussion)
+#   -- an independent, order-of-magnitude cross-check on this project's
+#   simulated interface reflection (src/maps/acoustic_impedance.py), measured
+#   on a different bone sample (commercial CIRS #DCB-403B) than Chen et al.
+#   2024's plate, so not expected to match exactly.
+#
+# Attenuation is intentionally NOT included below: no project paper reports a
+# bone attenuation number in a form usable by this project's power-law model,
+# and attenuation is not used numerically anywhere in the current simulation
+# (a stretch goal per docs/plans/2026-07-06-ionoacoustic-slice2-heterogeneous-
+# implementation.md, not a requirement). Gupta 2020's directly-reported 30
+# dB/cm @ 2.25 MHz figure is recorded as uncertainty-range context in
+# config/acoustic_uncertainty.yaml instead of being force-fit into a
+# power-law prefactor/exponent this project would have to synthesize.
+bone_cortical:
+  sound_speed_m_s: 2400.0
+  density_kg_m3: 1800.0
+  grueneisen: 3.28
+  # In the 4D-lung pipeline this branch also serves as the RIB / cortical-bone
+  # endpoint of the HU->acoustic map (src/maps/hu_to_acoustic.py). Ribs are
+  # trabecular+cortical; the cortical value above is used as the high-HU endpoint.
+
+# ===========================================================================
+# HU -> acoustic tissue branches for the 4D-lung pipeline
+# (src/maps/hu_to_acoustic.py). PROVENANCE IS EXPLICIT PER BRANCH.
+# Golden rule still holds: a value presented as *cited* must be verifiable.
+# Where a value is a standard textbook number we have NOT re-verified against
+# the primary PDF, it is marked `provenance: provisional_unverified` -- it is
+# NOT a synthesized citation, it is a labelled placeholder to be verified.
+# ===========================================================================
+
+# Air / gas (large airways, gas pockets). Standard physical constants for dry
+# air near body temperature -- uncontroversial, no contested citation needed.
+air:
+  sound_speed_m_s: 343.0
+  density_kg_m3: 1.2
+  provenance: standard_physical_constant
+
+# Soft tissue (average). Standard reference values conventionally attributed to
+# Duck FA, "Physical Properties of Tissue: A Comprehensive Reference Book"
+# (Academic Press, 1990). NOT yet re-verified against that PDF (the plan lists
+# Duck 1990 as still-to-acquire), so marked provisional.
+soft_tissue:
+  sound_speed_m_s: 1540.0          # provisional (Duck 1990, average soft tissue)
+  density_kg_m3: 1050.0            # provisional
+  attenuation_db_cm_MHz: 0.6      # provisional alpha0 (soft-tissue range ~0.5-0.75)
+  attenuation_power_y: 1.1        # provisional power-law exponent (alpha = alpha0 * f^y)
+  provenance: provisional_unverified
+
+# Aerated lung parenchyma. THE SHAKY BRANCH (plan section 9 flags it explicitly).
+# Aerated lung is an air+tissue foam: very low and dispersive sound speed, very
+# high and strongly frequency-dependent attenuation, both varying with inflation
+# (respiratory phase). The point values below are ORDER-OF-MAGNITUDE PLACEHOLDERS,
+# not cited numbers -- see config/acoustic_uncertainty.yaml for the (wide) range.
+# Sound speed is quoted ~25-70 m/s below 10 kHz in the literature (foam regime)
+# but rises with frequency; at the protoacoustic band (tens-hundreds of kHz) an
+# effective value is higher and genuinely uncertain. The value here is an
+# effective mid-range placeholder chosen to keep the acoustic simulation stable;
+# it MUST be replaced with verified, frequency-appropriate sources before any
+# quantitative claim.
+lung_aerated:
+  sound_speed_m_s: 650.0           # PROVISIONAL effective value (see caveat above)
+  density_kg_m3: 400.0            # PROVISIONAL (~0.3-0.5 g/cm3, inflation-dependent)
+  attenuation_db_cm_MHz: 5.0      # PROVISIONAL (lung is strongly attenuating)
+  attenuation_power_y: 1.0        # PROVISIONAL
+  provenance: provisional_unverified

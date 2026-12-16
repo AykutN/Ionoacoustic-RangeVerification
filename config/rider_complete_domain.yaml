@@ -1,0 +1,73 @@
+schema_version: 1
+subject: RIDER-1346917136
+artifact_root: scratchpad/rider_complete_domain_v2
+physical_range_root: scratchpad/rider_physical_range_v1
+
+domain:
+  grid_spacing_mm: 1.25
+  pml_cells: 10
+  thoracic_bone_max_lung_distance_mm: 50.0
+  margin_wavelengths: 2.0
+  margin_reference_speed_m_s: 1540.0
+  margin_reference_frequency_hz: 70000.0
+  old_domain_shape_zyx: [110, 97, 116]
+
+sensor_geometry:
+  count: 90
+  arc_center_deg: 180.0
+  arc_deg: 150.0
+  z_half_width_mm: 45.0
+  named_placements:
+    clustered: [4, 8, 15, 22]
+    spread: [0, 35, 69, 89]
+    diverse-path: [88, 20, 85, 55]
+    out-of-plane-diverse: [0, 85, 20, 88]
+
+forward:
+  cfl: 0.15
+  c_reference_m_s: 3400.0
+  frozen_t_end_us: 104.0660157936149
+  attenuation_enabled: true
+  density_floor_kg_m3: 100.0
+  old_measured_peak_rss_mb: 140.0
+  old_measured_voxels: 1237720
+  ram_safety_factor: 2.0
+  overnight_budget_hours: 10.0
+  candidate_dense_node_counts: [30, 20, 15]
+
+estimation:
+  pulse_width_grid_us: [3.1, 3.7, 5.5, 8.0, 11.0, 14.0, 17.0]
+  pulse_support_padding_samples: 4
+  pulse_timing_bound_us: 2.4
+  averaging_counts: [1, 2, 4, 8, 16, 32, 64, 128, 256]
+  monte_carlo_repetitions: 400
+  multistart_count: 5
+  initial_range_fractions: [0.0, 0.25, 0.5, 0.75, 1.0]
+  nuisance_width_starts_us: [3.1, 17.0, 3.7, 10.0, 17.0]
+  nuisance_timing_starts_us: [0.0, 0.0, -1.0, 1.0, 0.0]
+  amplitude_bounds: [0.0, 10.0]
+  max_function_evaluations: 30
+  worker_processes: 8
+  absolute_noise_rms_pa: 0.027
+  clinical_tolerance_mm: 1.5
+  clinical_probability_min: 0.95
+  coverage_bounds: [0.90, 0.98]
+  nonconvergence_rate_max: 0.05
+  bound_sticking_rate_max: 0.05
+  pulse_truths:
+    - {id: gaussian_3p1us, fwhm_us: 3.1}
+    - {id: gaussian_like_17us, fwhm_us: 17.0}
+
+task2:
+  templates: [template_e87p25, template_e88p25, template_e89p25, template_e90p25, template_e91p25]
+  independent_truths: [truth_e88p75, a1_interp_truth_e89p00, truth_e89p75]
+  revealed_lockbox_truths:
+    - {id: heldout_e87p75, energy_mev: 87.75, seed: 877521}
+    - {id: heldout_e90p75, energy_mev: 90.75, seed: 907522}
+  noise_seed: 2026072301
+
+standing_rules:
+  synthetic_range_shift_forbidden: true
+  sensor_optimization_forbidden: true
+  grid_coarsening_forbidden: true
+  patient_outputs_gitignored: true

@@ -1,0 +1,84 @@
+# =============================================================================
+# PREPARED -- DO NOT LAUNCH.  Simulated proton field for the RIDER main 3D case
+# (RIDER-1346917136, STANDARD-kernel 1.25 mm CT). This is a PREPARED TOPAS control
+# file, targeted to the neoplasm/tumor SEG centroid. It is NOT a clinical plan and
+# NOT yet validated. Launch is deferred: the DICOM<->IEC voxel mapping and the
+# beam direction must be empirically re-verified with a low-statistics dry run
+# (as was done for patient-100) before any production run.
+#
+# Provenance: real patient anatomy (RIDER CT); simulated_field (this beam);
+# aim point = real neoplasm SEG centroid (NOT a clinical GTV).
+#
+# Geometry mirrors the validated patient-100 control (gantry 90 = right-lateral).
+# Values computed by scratchpad/rider/r5_beam_plan.py + the tumor->isocentre
+# translation via src.dose.topas_patient.DoseGeometry.voxel_to_topas_iec_mm.
+# =============================================================================
+includeFile = HUtoMaterialSchneider.txt          # Schneider HU->material (from topas bring-up)
+
+d:Ge/GantryAngle = 90.0 deg                       # right-lateral: beam travels +x (patient right->left)
+d:Ge/CouchAngle  = 0.0 deg
+
+s:Ge/World/Material  = "G4_AIR"
+d:Ge/World/HLX       = 0.6 m
+d:Ge/World/HLY       = 0.6 m
+d:Ge/World/HLZ       = 0.6 m
+b:Ge/World/Invisible = "TRUE"
+
+s:Ge/IEC_G/Parent = "World"
+s:Ge/IEC_G/Type   = "Group"
+d:Ge/IEC_G/RotY   = Ge/GantryAngle deg
+
+s:Ge/IEC_S/Parent = "World"
+s:Ge/IEC_S/Type   = "Group"
+d:Ge/IEC_S/RotZ   = Ge/CouchAngle deg
+
+s:Ge/DICOM_to_IEC/Parent = "IEC_S"
+s:Ge/DICOM_to_IEC/Type   = "Group"
+
+s:Ge/Patient/Parent         = "DICOM_to_IEC"
+s:Ge/Patient/Material       = "G4_AIR"
+s:Ge/Patient/Type           = "TsDicomPatient"
+# Point this at the RIDER STANDARD 1.25 mm series (config/rider_case.yaml primary_ct);
+# copy/symlink it into the run dir as ./rider_standard_1p25 before launching.
+s:Ge/Patient/DicomDirectory = "rider_standard_1p25"
+# tumor centroid LPS (-70.9, 7.6, -160.0) -> full-CT voxel (143.9, 258.0, 140.0);
+# translation to bring the neoplasm centroid to isocentre (VERIFY signs on dry run):
+d:Ge/Patient/TransX = 76.3 mm
+d:Ge/Patient/TransY = -1.7 mm
+d:Ge/Patient/TransZ = 2.5 mm
+
+s:Ge/BeamPosition/Parent = "IEC_G"
+d:Ge/BeamPosition/TransZ = 30. cm
+
+s:Sc/Dose/Quantity                  = "DoseToMedium"
+s:Sc/Dose/Component                 = "Patient"
+s:Sc/Dose/IfOutputFileAlreadyExists = "Overwrite"
+s:Sc/Dose/OutputType                = "binary"
+s:Sc/Dose/OutputFile                = "rider_maincase_dose"
+# NOTE: scoring on the whole Patient writes a full-frame binary (~600 MB at 285x512x512
+# float64). For the energy search / repeated runs, restrict scoring to the crop box
+# (config resolved_crop_mm) or downsample; crop-only dose is ~33 MB.
+
+s:So/Beam/Type                     = "Beam"
+s:So/Beam/Component                = "BeamPosition"
+s:So/Beam/BeamParticle             = "proton"
+# Initial energy to place the Bragg peak at the tumor CENTROID (WEPL 6.04 cm via
+# HU->RSP proxy). Distal-edge coverage ~= 109 MeV. Refine by the energy search below.
+d:So/Beam/BeamEnergy               = 88. MeV
+u:So/Beam/BeamEnergySpread         = 0.7
+s:So/Beam/BeamPositionDistribution = "Flat"
+s:So/Beam/BeamPositionCutoffShape  = "Ellipse"
+d:So/Beam/BeamPositionCutoffX      = 0.8 cm
+d:So/Beam/BeamPositionCutoffY      = 0.8 cm
+s:So/Beam/BeamAngularDistribution  = "None"
+i:So/Beam/NumberOfHistoriesInRun   = 200000       # raise for the production p0 run
+
+i:Ts/NumberOfThreads            = 12
+i:Ts/ShowHistoryCountAtInterval = 5000
+b:Ts/PauseBeforeQuit            = "False"
+
+# ENERGY SEARCH (do this at LAUNCH, not now):
+#   1. run at 88 MeV; load the binary with src.dose.topas_patient.load_raw_dose;
+#   2. clean (body mask) and take src.dose.topas_patient.bragg_peak_voxel;
+#   3. compare the Bragg depth to the target; bisect BeamEnergy until |dz| < ~1 mm
+#      (expect ~4-6 iterations across ~88-95 MeV for the centroid target).

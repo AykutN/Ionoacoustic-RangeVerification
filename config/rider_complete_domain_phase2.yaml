@@ -1,0 +1,55 @@
+schema_version: 1
+subject: RIDER-1346917136
+artifact_root: scratchpad/rider_complete_domain_phase2_v1
+base_config: config/rider_complete_domain.yaml
+base_config_sha256: 5ab10d7656c0ccd2e13f902eacab72def05e2665ba3e487d3c8a02905e6d4d5a
+complete_metadata_sha256: 517b3a0c69b21f78936bc5fc4234329de33e0a9c014c03ccf5da64046b9acf8c
+
+task_a:
+  counts: [2, 3, 4]
+  oracle_count: 90
+  monte_carlo_repetitions: 240
+  pulse_fwhm_us: 3.7
+  absolute_noise_rms_pa: 0.027
+  clinical_tolerance_mm: 1.5
+  clinical_pass_probability_min: 0.95
+  worker_processes: 8
+  noise_seed: 2026072302
+  truth_ids:
+    - truth_e88p75
+    - a1_interp_truth_e89p00
+    - truth_e89p75
+    - heldout_e87p75
+    - heldout_e90p75
+  placements:
+    clustered: [4, 8, 15, 22]
+    spread: [0, 35, 69, 89]
+    diverse-path: [88, 20, 85, 55]
+    out-of-plane-diverse: [0, 85, 20, 88]
+
+task_b:
+  sensors_per_contrast_group: 4
+  far_side_arc_center_deg: 0.0
+  far_side_arc_deg: 60.0
+  near_side_arc_center_deg: 180.0
+  near_side_arc_deg: 150.0
+  z_half_width_mm: 45.0
+  toa_start_fraction: 0.55
+  toa_end_fraction: 1.15
+  toa_candidates: 96
+
+task_c:
+  budget_hours: 10.0
+  measured_forward_wall_time_s: 1168.6059246668592
+  range_template_count: 5
+  bone_speed_nodes_m_s: [2400.0, 3000.0, 3200.0]
+  lung_speed_nodes_m_s: [450.0, 593.5, 750.0]
+  independent_off_grid_truth_count: 1
+  truth_bone_speed_m_s: 3085.0
+  truth_lung_speed_m_s: 588.0
+
+standing_rules:
+  synthetic_range_shift_forbidden: true
+  sensor_optimization_forbidden: true
+  patient_outputs_gitignored: true
+  confidence_interval_coverage_not_a_placement_metric: true

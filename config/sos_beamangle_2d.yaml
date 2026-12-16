@@ -1,0 +1,187 @@
+schema_version: 1
+# 2D (one axial slice) experiments: A = SoS robustness of the optimal detector position,
+# B = verifiability (best single-detector range CRB) versus proton beam angle.
+# Every non-obvious choice below is justified in docs/sos_beamangle/ASSUMPTIONS.md.
+subject: RIDER-1346917136
+artifact_root: scratchpad/sos_beamangle_v1
+
+slice:
+  crop_margin_mm: 22.0
+  pad_opening_radius_px: 5
+  # lesion slice whose in-slice lesion centroid has the most admissible skin detectors
+  # (scratchpad/sos_beamangle_v1/target_search.json); target = that in-slice centroid
+  target_slice_k: 130
+
+tissue_classes_hu:
+  # class boundaries used for the Experiment A perturbation groups
+  air_lung: "pipeline labels FREE_AIR or LUNG_PARENCHYMA (HU <= -250 inside body)"
+  fat_hu: [-190.0, -30.0]
+  soft_tissue: "pipeline label SOFT_TISSUE outside the fat HU window"
+  bone: "pipeline labels BONE_TRABECULAR or BONE_CORTICAL (HU > 200)"
+
+candidates:
+  contour_spacing_mm: 1.0
+  blocking_hu_max: -250.0
+  skin_partial_volume_skip_mm: 1.5
+  entrance_exclusion_mm: 20.0
+  entrance_exclusion_sweep_mm: [10.0, 20.0, 40.0]
+
+beam:
+  angles_deg_step: 15.0
+  couch_hu_min: -500.0
+  couch_min_component_px: 50
+  bragg_kleeman_alpha_cm_mev: 0.0022
+  bragg_kleeman_p: 1.77
+  topas_threads: 10
+  histories_dryrun: 30000
+  histories_production: 1000000
+  energy_half_step_mev: 1.0
+  energy_spread: 0.7
+  beam_cutoff_cm: 0.4
+  axis_transverse_half_width_mm: 10.0
+
+source:
+  gamma: 0.20
+  clinical_pulse_charge_c: 2.0e-12
+  elementary_charge_c: 1.602176634e-19
+
+forward:
+  pml_cells: 20
+  cfl: 0.15
+  c_reference_m_s: 3400.0
+  attenuation_enabled: true
+  density_floor_kg_m3: 100.0
+  min_path_speed_m_s: 1300.0
+  t_end_factor: 1.1
+  threads: 4
+
+crb:
+  pulse_fwhm_s: 3.7e-6
+  noise_rms_pa: 0.027
+  noise_reference_dt_s: 5.514705882352941e-08
+  # Fisher also reported over [0, T_direct + gate]; T_direct = straight-ray time through the
+  # nominal map. The full window is t_end (forward section). Swept, not chosen.
+  gates_after_direct_s: [1.0e-05, 3.0e-05]
+
+experiment_a:
+  sigmas: [0.01, 0.02, 0.05]
+  draws_per_sigma: 30
+  seed: 20260924
+
+repeat_scan:
+  # same-day repeat acquisition (16:27:41) of the primary study; STANDARD 1.25 mm
+  series_folder: 8.000000-NA-68377
+  seg_folder: 8.000000-Tumor Segmentation-59708
+
+extra_patients:
+  # Added after the main case finished Experiment A. Pre-committed rule: the first two
+  # subjects, in the Phase A candidate order (experiments/multi_patient_placement_foundation.py),
+  # whose best lesion slice has >= 20 admissible detectors from the in-slice lesion centroid
+  # (scratchpad/sos_beamangle_v1/target_search_multi.json). Experiment A only.
+  # Amendment (before any acoustic run): subjects whose body touches the CT field-of-view
+  # border on the working slice are skipped (truncated acoustic domain). This excluded
+  # RIDER-1500037140 (arms cut at both lateral image edges, slice 241).
+  RIDER-1332496276:
+    study: 01-28-2007-NA-NA-65863
+    series: 8.000000-NA-67825
+    seg: 8.000000-Tumor Segmentation-22148
+    target_slice_k: 92
+  RIDER-1532432635:
+    study: 04-11-2007-NA-NA-74649
+    series: 103.000000-NA-58175
+    seg: 103.000000-Tumor Segmentation-18650
+    target_slice_k: 101
+  # 4th patient (2026-10-27). Not from the Phase A list: no subject there passes (RIDER-6324870494 body
+  # touches the reconstruction circle on every lesion slice). Chosen by the user from a screen of every
+  # RIDER series with a tumor SEG (scratchpad/sos_beamangle_v1/target_search_all.json): >= 20 admissible,
+  # no reconstruction-circle contact, body >= 26 px from the image edge. Mismatch v3 + grid search only.
+  RIDER-3115188676:
+    study: 03-07-2007-NA-NA-48401
+    series: 4.000000-NA-70496
+    seg: 4.000000-Tumor Segmentation-83697
+    target_slice_k: 81
+  # Anatomy groups (2026-12-04, user request): 8 patients, same chain as RIDER-3115188676 minus the probe-width
+  # grid searches. Narrow/wide: series with the largest best_adm in target_search_all.json, its k. Lung-enclosed
+  # (0 lung-free paths, scratchpad/group_screen/zero_reason.json series): lesion slice with the largest tumor area
+  # passing the same edge rules. Picks: scratchpad/groups_v1/slices.json.
+  # lung_path_rule: false (lung-enclosed only) = every skin candidate >= entrance_exclusion_mm from the beam entry
+  # is a detector; default true keeps the lung-free straight-path rule. Lung sound speed is unperturbed in every
+  # scenario for all patients (R1/S1-S3 never touch the air_lung class).
+  RIDER-3023568408:
+    study: 01-16-2007-NA-NA-39566
+    series: 104.000000-NA-92284
+    seg: 104.000000-Tumor Segmentation-24474
+    target_slice_k: 123
+    group: narrow_window
+  RIDER-2655999012:
+    study: 01-04-2007-NA-NA-10411
+    series: 8.000000-NA-30925
+    seg: 8.000000-Tumor Segmentation-38255
+    target_slice_k: 153
+    group: narrow_window
+  RIDER-3152132495:
+    study: 03-07-2007-NA-NA-74168
+    series: 199.000000-NA-91175
+    seg: 199.000000-Tumor Segmentation-12965
+    target_slice_k: 143
+    group: narrow_window
+  RIDER-9762593735:
+    study: 02-21-2007-NA-NA-67607
+    series: 2.000000-NA-59126
+    seg: 2.000000-Tumor Segmentation-86884
+    target_slice_k: 47
+    group: narrow_window
+  RIDER-8509201188:
+    study: 10-04-2006-NA-NA-19054
+    series: 4.000000-NA-03573
+    seg: 4.000000-Tumor Segmentation-32213
+    target_slice_k: 224
+    group: wide_window
+  RIDER-1344011628:
+    study: 01-26-2007-NA-NA-00365
+    series: 2.000000-NA-19168
+    seg: 2.000000-Tumor Segmentation-61289
+    target_slice_k: 34
+    group: lung_enclosed
+    lung_path_rule: false
+  RIDER-1867199702:
+    study: 12-15-2006-NA-NA-20181
+    series: 100.000000-NA-95180
+    seg: 100.000000-Tumor Segmentation-04752
+    target_slice_k: 141
+    group: lung_enclosed
+    lung_path_rule: false
+  RIDER-2669524182:
+    study: 01-24-2007-NA-NA-61359
+    series: 20.000000-NA-16096
+    seg: 20.000000-Tumor Segmentation-75655
+    target_slice_k: 36
+    group: lung_enclosed
+    lung_path_rule: false
+  # Selector held-out test candidates (2026-12-07): every unused subject in target_search_all.json with a lung-free
+  # path, best series/k by best_adm, same edge rules as groups_v1 (scratchpad/selector_v1/screen_new.py). Two are run.
+  # RIDER-2619750334 (97 admissible on the screen) is the closest unused subject to the narrow group.
+  RIDER-2619750334:
+    study: 11-25-2006-NA-NA-31292
+    series: 7.000000-NA-13918
+    seg: 7.000000-Tumor Segmentation-83484
+    target_slice_k: 160
+    group: narrow_window
+  RIDER-2016615262:
+    study: 02-06-2007-NA-NA-04237
+    series: 203.000000-NA-65901
+    seg: 203.000000-Tumor Segmentation-57068
+    target_slice_k: 205
+    group: wide_window
+  RIDER-1129164940:
+    study: 09-05-2006-NA-NA-04592
+    series: 2.000000-NA-73678
+    seg: 2.000000-Tumor Segmentation-85043
+    target_slice_k: 13
+    group: wide_window
+  RIDER-1225316081:
+    study: 01-30-2007-NA-NA-58990
+    series: 102.000000-NA-94544
+    seg: 102.000000-Tumor Segmentation-51632
+    target_slice_k: 31
+    group: wide_window

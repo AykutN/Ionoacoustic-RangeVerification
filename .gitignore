@@ -1,0 +1,61 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+# Generated / patient-derived result figures (real-CT renders) — keep out of VCS.
+# results/*.png only matches the top level; results/** covers experiment subdirs too.
+results/**
+scratchpad/**
+.jwave_cache/
+
+# Reference literature — keep large PDFs out of version control
+*.pdf
+
+# Patient-derived data must never enter VCS (raw/processed/derived stay on disk only):
+# DICOM, TOPAS dose binaries, saved arrays, and NIfTI volumes.
+*.dcm
+*.npz
+*.nii
+*.nii.gz
+*_dose.bin
+Dataset/
+
+# Local-only: tool cache, scratch files, and figures with real patient CT renders (CLAUDE.md section 7)
+.serena/
+tmp/
+ct_acoustic_figures/
+report_figures/
+
+# Large simulation outputs and arrays (k-Wave / jwave / TOPAS results)
+*.npy
+*.mat
+*.h5
+*.hdf5
+*.bin
+*.raw
+*.mha
+*.mhd
+*.zip
+*.tar.gz
+
+# Figures with real patient CT renders
+docs/sos_beamangle/final7/3_deri_haritasi_7hasta*.png
+docs/sos_beamangle/LUNG_ENCLOSED_CHECK.png
+
+# Local documents, tool state and caches
+Claude outputs/
+*.docx
+.claude/
+.pytest_cache/
+.ipynb_checkpoints/
+ptoron therapy collection/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+
+# Local agent notes
+CLAUDE.md

@@ -1,0 +1,694 @@
+{
+ "describe": {
+  "RIDER-1346917136": {
+   "n_adm": 21,
+   "r_true_mm": -0.0022288804561760023,
+   "c_at_r_true_m_s": 1540.0,
+   "axis": {
+    "t_mm": [
+     -15.0,
+     -14.0,
+     -13.0,
+     -12.0,
+     -11.0,
+     -10.0,
+     -9.0,
+     -8.0,
+     -7.0,
+     -6.0,
+     -5.0,
+     -4.0,
+     -3.0,
+     -2.0,
+     -1.0,
+     0.0,
+     1.0,
+     2.0,
+     3.0,
+     4.0,
+     5.0,
+     6.0,
+     7.0,
+     8.0,
+     9.0,
+     10.0,
+     11.0,
+     12.0,
+     13.0,
+     14.0,
+     15.0
+    ],
+    "class": [
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft"
+    ],
+    "nearest_lung_proximal_mm": null,
+    "nearest_lung_distal_mm": 25.75
+   },
+   "templates": {
+    "order": [
+     "m8",
+     "m4",
+     "m2",
+     "m1",
+     "e0",
+     "p1",
+     "p2",
+     "p4",
+     "p8"
+    ],
+    "coord_mm": [
+     -9.254241388334396,
+     -4.689252960961547,
+     -2.4609628881174896,
+     -1.2383686024146388,
+     0.0,
+     1.0785026563527649,
+     2.300101309649934,
+     4.837409449477048,
+     9.756393765049417
+    ],
+    "p0_peak_mm": [
+     -9.259512709168382,
+     -4.686321569765563,
+     -2.472393133126737,
+     -1.2340095595870921,
+     -0.0013403975275367297,
+     1.0843459645777087,
+     2.2845896117383533,
+     4.8512936337681145,
+     9.765633013433067
+    ],
+    "dropped": [],
+    "kept_span_mm": [
+     -9.254241388334396,
+     9.756393765049417
+    ],
+    "p0_peak_extent_mm": [
+     -9.259512709168382,
+     9.765633013433067
+    ]
+   },
+   "path_length_mm": {
+    "fat": {
+     "median": 8.367908249057617,
+     "p90": 9.88709450358103,
+     "max": 10.245914762826494
+    },
+    "soft_tissue": {
+     "median": 45.68577275920201,
+     "p90": 47.50009478368253,
+     "max": 48.592618786518585
+    },
+    "bone_cortical": {
+     "median": 0.8525020839740103,
+     "p90": 0.8543182515050814,
+     "max": 1.7070949494963918
+    },
+    "bone_trabecular": {
+     "median": 3.759252513713813,
+     "p90": 4.267691048404809,
+     "max": 4.436543815552714
+    },
+    "air_lung": {
+     "median": 0.0,
+     "p90": 0.0,
+     "max": 0.0
+    }
+   },
+   "r1_sigma_t_ns": {
+    "median": 1093.2005172160812,
+    "p90": 1134.7315472051987,
+    "max": 1154.8029578579105
+   },
+   "r1_range_equiv_mm": {
+    "median": 1.683528796512765,
+    "p90": 1.747486582696006,
+    "max": 1.7783965551011822
+   },
+   "r1_fraction_2sigma_beyond_neg_edge": 0.0,
+   "r1_fraction_2sigma_beyond_pos_edge": 0.0,
+   "s1_dt_ns": {
+    "median": 357.23330951353677,
+    "p90": 422.08869718249105,
+    "max": 437.40704735025224
+   },
+   "s1_range_equiv_mm": {
+    "median": 0.5501392966508466,
+    "p90": 0.6500165936610363,
+    "max": 0.6736068529193884
+   },
+   "s1_fraction_beyond_neg_edge": 0.0,
+   "s1_fraction_beyond_pos_edge": 0.0,
+   "observed_saturation": {
+    "direct+10us": {
+     "R1_saturated_solves": 4,
+     "R1_solves": 630,
+     "S1_saturated_detectors": 0
+    },
+    "direct+30us": {
+     "R1_saturated_solves": 0,
+     "R1_solves": 630,
+     "S1_saturated_detectors": 0
+    },
+    "full": {
+     "R1_saturated_solves": 0,
+     "R1_solves": 630,
+     "S1_saturated_detectors": 0
+    }
+   }
+  },
+  "RIDER-1332496276": {
+   "n_adm": 215,
+   "r_true_mm": 0.5514754735662523,
+   "c_at_r_true_m_s": 1540.0,
+   "axis": {
+    "t_mm": [
+     -15.0,
+     -14.0,
+     -13.0,
+     -12.0,
+     -11.0,
+     -10.0,
+     -9.0,
+     -8.0,
+     -7.0,
+     -6.0,
+     -5.0,
+     -4.0,
+     -3.0,
+     -2.0,
+     -1.0,
+     0.0,
+     1.0,
+     2.0,
+     3.0,
+     4.0,
+     5.0,
+     6.0,
+     7.0,
+     8.0,
+     9.0,
+     10.0,
+     11.0,
+     12.0,
+     13.0,
+     14.0,
+     15.0
+    ],
+    "class": [
+     "lung/air",
+     "lung/air",
+     "lung/air",
+     "lung/air",
+     "lung/air",
+     "lung/air",
+     "fat",
+     "lung/air",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "fat",
+     "fat",
+     "fat",
+     "fat",
+     "fat",
+     "fat",
+     "fat",
+     "fat",
+     "fat"
+    ],
+    "nearest_lung_proximal_mm": 7.25,
+    "nearest_lung_distal_mm": null
+   },
+   "templates": {
+    "order": [
+     "m8",
+     "m6",
+     "m5",
+     "m4",
+     "m2",
+     "m1",
+     "e0",
+     "p1",
+     "p2",
+     "p4",
+     "p8"
+    ],
+    "coord_mm": [
+     -9.504993958703015,
+     -7.416894858404333,
+     -5.876796822832341,
+     -4.903406840200628,
+     -2.450506303154516,
+     -1.4361261473963682,
+     0.0,
+     1.0411174255040936,
+     2.071608388178324,
+     4.627285213096836,
+     9.705865523555095
+    ],
+    "p0_peak_mm": [
+     -4.465994925023844,
+     -5.164319724451818,
+     -5.006823798805696,
+     -4.352467858972296,
+     -2.4673972472575985,
+     -1.4781535190167592,
+     -0.4789430126667278,
+     0.9956040505957294,
+     2.0311171068780354,
+     4.519800945370196,
+     8.673725734060293
+    ],
+    "dropped": [
+     "m8",
+     "m6"
+    ],
+    "kept_span_mm": [
+     -5.876796822832341,
+     9.705865523555095
+    ],
+    "p0_peak_extent_mm": [
+     -5.006823798805696,
+     8.673725734060293
+    ]
+   },
+   "path_length_mm": {
+    "fat": {
+     "median": 82.94725693467822,
+     "p90": 130.4546966241406,
+     "max": 153.1068206619403
+    },
+    "soft_tissue": {
+     "median": 35.35886245586333,
+     "p90": 49.635491888448826,
+     "max": 86.89232438733109
+    },
+    "bone_cortical": {
+     "median": 0.0,
+     "p90": 0.0,
+     "max": 3.474965524275282
+    },
+    "bone_trabecular": {
+     "median": 0.0,
+     "p90": 6.297190843826267,
+     "max": 10.42706924373689
+    },
+    "air_lung": {
+     "median": 0.0,
+     "p90": 0.0,
+     "max": 0.0
+    }
+   },
+   "r1_sigma_t_ns": {
+    "median": 2048.425253536177,
+    "p90": 3298.2970907264225,
+    "max": 3718.5461702659004
+   },
+   "r1_range_equiv_mm": {
+    "median": 3.1545748904457125,
+    "p90": 5.07937751971869,
+    "max": 5.726561102209487
+   },
+   "r1_fraction_2sigma_beyond_neg_edge": 0.5674418604651162,
+   "r1_fraction_2sigma_beyond_pos_edge": 0.15813953488372093,
+   "s1_dt_ns": {
+    "median": 3541.090823167405,
+    "p90": 5569.224904189706,
+    "max": 6536.263857854818
+   },
+   "s1_range_equiv_mm": {
+    "median": 5.453279867677803,
+    "p90": 8.576606352452147,
+    "max": 10.065846341096417
+   },
+   "s1_fraction_beyond_neg_edge": 0.37209302325581395,
+   "s1_fraction_beyond_pos_edge": 0.004651162790697674,
+   "observed_saturation": {
+    "direct+10us": {
+     "R1_saturated_solves": 499,
+     "R1_solves": 6450,
+     "S1_saturated_detectors": 127
+    },
+    "direct+30us": {
+     "R1_saturated_solves": 567,
+     "R1_solves": 6450,
+     "S1_saturated_detectors": 130
+    },
+    "full": {
+     "R1_saturated_solves": 491,
+     "R1_solves": 6450,
+     "S1_saturated_detectors": 126
+    }
+   }
+  },
+  "RIDER-1532432635": {
+   "n_adm": 241,
+   "r_true_mm": -0.1540536864993246,
+   "c_at_r_true_m_s": 1540.0,
+   "axis": {
+    "t_mm": [
+     -15.0,
+     -14.0,
+     -13.0,
+     -12.0,
+     -11.0,
+     -10.0,
+     -9.0,
+     -8.0,
+     -7.0,
+     -6.0,
+     -5.0,
+     -4.0,
+     -3.0,
+     -2.0,
+     -1.0,
+     0.0,
+     1.0,
+     2.0,
+     3.0,
+     4.0,
+     5.0,
+     6.0,
+     7.0,
+     8.0,
+     9.0,
+     10.0,
+     11.0,
+     12.0,
+     13.0,
+     14.0,
+     15.0
+    ],
+    "class": [
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "fat",
+     "soft",
+     "fat",
+     "fat",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "soft",
+     "fat",
+     "fat",
+     "fat",
+     "fat",
+     "lung/air",
+     "lung/air",
+     "lung/air",
+     "lung/air",
+     "lung/air",
+     "lung/air",
+     "lung/air"
+    ],
+    "nearest_lung_proximal_mm": null,
+    "nearest_lung_distal_mm": 8.25
+   },
+   "templates": {
+    "order": [
+     "m8",
+     "m4",
+     "m2",
+     "m1",
+     "e0",
+     "p1",
+     "p2",
+     "p4",
+     "p8"
+    ],
+    "coord_mm": [
+     -10.45984661863394,
+     -5.537358395104612,
+     -2.5578534821366006,
+     -1.255236473172388,
+     0.0,
+     1.4046455243849687,
+     2.663183241417712,
+     5.423514090657236,
+     12.599832224796383
+    ],
+    "p0_peak_mm": [
+     -10.45198331286696,
+     -5.762638950628809,
+     -2.4290071836186136,
+     -1.047817537765639,
+     0.013043807945001262,
+     1.4141018661843532,
+     2.502419849145359,
+     4.8013597708033,
+     4.615660526756636
+    ],
+    "dropped": [
+     "p8"
+    ],
+    "kept_span_mm": [
+     -10.45984661863394,
+     5.423514090657236
+    ],
+    "p0_peak_extent_mm": [
+     -10.45198331286696,
+     4.8013597708033
+    ]
+   },
+   "path_length_mm": {
+    "fat": {
+     "median": 17.027534665647867,
+     "p90": 21.60274164623025,
+     "max": 24.56366334633051
+    },
+    "soft_tissue": {
+     "median": 56.64668227630567,
+     "p90": 87.2973686661231,
+     "max": 94.9997990594288
+    },
+    "bone_cortical": {
+     "median": 0.0,
+     "p90": 1.978394319508889,
+     "max": 4.1568716975426225
+    },
+    "bone_trabecular": {
+     "median": 3.5642250217677702,
+     "p90": 6.32907319504655,
+     "max": 7.717721200699608
+    },
+    "air_lung": {
+     "median": 0.0,
+     "p90": 0.0,
+     "max": 0.0
+    }
+   },
+   "r1_sigma_t_ns": {
+    "median": 1415.469743976388,
+    "p90": 2092.894704528899,
+    "max": 2262.249187409775
+   },
+   "r1_range_equiv_mm": {
+    "median": 2.179823405723637,
+    "p90": 3.2230578449745044,
+    "max": 3.4838637486110535
+   },
+   "r1_fraction_2sigma_beyond_neg_edge": 0.0,
+   "r1_fraction_2sigma_beyond_pos_edge": 0.2074688796680498,
+   "s1_dt_ns": {
+    "median": 726.9203223100468,
+    "p90": 922.2399031105344,
+    "max": 1048.644235789061
+   },
+   "s1_range_equiv_mm": {
+    "median": 1.119457296357472,
+    "p90": 1.420249450790223,
+    "max": 1.614912123115154
+   },
+   "s1_fraction_beyond_neg_edge": 0.0,
+   "s1_fraction_beyond_pos_edge": 0.0,
+   "observed_saturation": {
+    "direct+10us": {
+     "R1_saturated_solves": 819,
+     "R1_solves": 7230,
+     "S1_saturated_detectors": 27
+    },
+    "direct+30us": {
+     "R1_saturated_solves": 670,
+     "R1_solves": 7230,
+     "S1_saturated_detectors": 17
+    },
+    "full": {
+     "R1_saturated_solves": 526,
+     "R1_solves": 7230,
+     "S1_saturated_detectors": 14
+    }
+   }
+  }
+ },
+ "nofat": {
+  "subject": "RIDER-1332496276",
+  "span_mm": [
+   -5.876796822832341,
+   9.705865523555095
+  ],
+  "n_at_iteration_limit": 264,
+  "max_recheck_shift_mm": 0.5070393122375143,
+  "windows": {
+   "direct+10us": {
+    "normal": {
+     "saturated_solves": 499,
+     "solves": 6450,
+     "saturated_at_lower_edge": 381,
+     "saturated_at_upper_edge": 118,
+     "detectors_with_saturated_draw": 215,
+     "rms_bias_median_all_mm": 3.2684935230640226,
+     "rms_bias_p90_all_mm": 4.335635049467462,
+     "rms_bias_median_unsaturated_mm": null,
+     "n_unsaturated_detectors": 0
+    },
+    "fat_error_0": {
+     "saturated_solves": 43,
+     "solves": 6450,
+     "saturated_at_lower_edge": 43,
+     "saturated_at_upper_edge": 0,
+     "detectors_with_saturated_draw": 43,
+     "rms_bias_median_all_mm": 1.619566504021732,
+     "rms_bias_p90_all_mm": 1.9984767560177858,
+     "rms_bias_median_unsaturated_mm": 1.5170418423781185,
+     "n_unsaturated_detectors": 172
+    }
+   },
+   "direct+30us": {
+    "normal": {
+     "saturated_solves": 567,
+     "solves": 6450,
+     "saturated_at_lower_edge": 452,
+     "saturated_at_upper_edge": 115,
+     "detectors_with_saturated_draw": 207,
+     "rms_bias_median_all_mm": 3.1520981378015294,
+     "rms_bias_p90_all_mm": 4.044883369601389,
+     "rms_bias_median_unsaturated_mm": 1.2722745067099908,
+     "n_unsaturated_detectors": 8
+    },
+    "fat_error_0": {
+     "saturated_solves": 83,
+     "solves": 6450,
+     "saturated_at_lower_edge": 83,
+     "saturated_at_upper_edge": 0,
+     "detectors_with_saturated_draw": 83,
+     "rms_bias_median_all_mm": 1.4522433275011155,
+     "rms_bias_p90_all_mm": 1.8899025879886684,
+     "rms_bias_median_unsaturated_mm": 1.3149126266024433,
+     "n_unsaturated_detectors": 132
+    }
+   },
+   "full": {
+    "normal": {
+     "saturated_solves": 491,
+     "solves": 6450,
+     "saturated_at_lower_edge": 374,
+     "saturated_at_upper_edge": 117,
+     "detectors_with_saturated_draw": 214,
+     "rms_bias_median_all_mm": 2.8212461073880757,
+     "rms_bias_p90_all_mm": 4.051510830193647,
+     "rms_bias_median_unsaturated_mm": 1.0407218166104668,
+     "n_unsaturated_detectors": 1
+    },
+    "fat_error_0": {
+     "saturated_solves": 137,
+     "solves": 6450,
+     "saturated_at_lower_edge": 137,
+     "saturated_at_upper_edge": 0,
+     "detectors_with_saturated_draw": 108,
+     "rms_bias_median_all_mm": 1.644277601437697,
+     "rms_bias_p90_all_mm": 2.108522830187923,
+     "rms_bias_median_unsaturated_mm": 1.3190502451888724,
+     "n_unsaturated_detectors": 107
+    }
+   }
+  }
+ },
+ "part_c": {
+  "modified_ct": "RIDER-1332496276 DICOM series with the lung voxels proximal to R_true inside a cylinder around the beam axis set to soft-tissue HU; used for TOPAS and for the acoustic map",
+  "items": [
+   {
+    "item": "build and check the modified DICOM series (3D, local)",
+    "runs": 1,
+    "minutes": 15
+   },
+   {
+    "item": "E0 search on the modified CT (WEPL changes): low-statistics TOPAS bisection",
+    "runs": 6,
+    "minutes": 5
+   },
+   {
+    "item": "TOPAS templates, 1M histories (E0, +/-1, +/-2, +/-4, +/-8 MeV, plus any extra)",
+    "runs": 9,
+    "minutes": 54
+   },
+   {
+    "item": "2D k-Wave forwards: 9 nominal templates + 33 true maps",
+    "runs": 42,
+    "minutes": 15
+   },
+   {
+    "item": "v3 analysis for the counterfactual patient",
+    "runs": 1,
+    "minutes": 22
+   }
+  ],
+  "total_minutes": 111,
+  "total_runs": {
+   "topas": 15,
+   "kwave_2d": 42
+  }
+ }
+}

@@ -1,0 +1,69 @@
+# Cortical bone acoustic-property uncertainty, built from independent
+# measurements that DISAGREE with each other. Deliberately NOT collapsed into
+# a single number -- config/physical_constants.yaml holds one point-estimate
+# (Chen et al. 2024, first-party) for the deterministic Slice 2 gate, but the
+# Stage 4 robust probe-placement optimizer should score its Cramer-Rao bound
+# over the full range recorded here, not just the point estimate.
+#
+# See config/physical_constants.yaml's bone_cortical comment block for full
+# citation details (authors, journal, DOI, exact quoted values) of every
+# source referenced below.
+bone_cortical:
+  sound_speed_m_s:
+    min: 2400.0
+    max: 3170.0
+    samples:
+      - value: 2400.0
+        source: "Chen et al. 2024 (Med Phys 52(3):1893-1902), Table 1, pulsed-echo measurement, first-party"
+      - value: 3000.0
+        source: "Gupta et al. 2020/2021 (IEEE TUFFC 68(5):1653-1663), ceramic bone-mimicking phantom plate"
+      - value: 3170.0
+        source: "Mast et al. 2023 (Phys Med Biol 68(2)), citing Patch et al. 2019, cortical bone specimen"
+  density_kg_m3:
+    min: 1760.0
+    max: 2100.0
+    samples:
+      - value: 1760.0
+        source: "Chen et al. 2024, body text (value set to reproduce measured relative stopping power)"
+      - value: 1800.0
+        source: "Chen et al. 2024, Table 1 (internally inconsistent with the paper's own body text -- see physical_constants.yaml)"
+      - value: 2100.0
+        source: "Gupta et al. 2020/2021, ceramic bone-mimicking phantom plate"
+  attenuation:
+    total_db_per_cm: 30.0
+    reference_frequency_MHz: 2.25
+    source: "Gupta et al. 2020/2021, ceramic bone-mimicking phantom plate"
+    caveat: >
+      Not measured on real cortical bone (a ceramic bone-mimicking phantom),
+      and reported at 2.25 MHz -- far above this project's ~kHz-scale
+      protoacoustic band. Recorded here as the best available directly-cited
+      number, not extrapolated or unit-converted into a power-law model; do
+      not use numerically without independently justifying the frequency
+      scaling.
+  reflection_coefficient_cross_check:
+    value: 0.6
+    source: "Patch et al. 2018/2019 (Med Phys 46(1):318-327), Discussion, bone-water amplitude reflection coefficient"
+    caveat: >
+      Order-of-magnitude independent cross-check on this project's simulated
+      water/bone interface reflection (src/maps/acoustic_impedance.py), not a
+      target to match exactly -- measured on a different bone sample (CIRS
+      #DCB-403B) than the sound_speed_m_s/density_kg_m3 samples above.
+
+# Aerated-lung acoustic-property uncertainty. PROVISIONAL / UNVERIFIED -- these
+# are order-of-magnitude ranges, NOT cited measurements (plan section 9 flags
+# lung numbers as the shakiest in the project). Lung is the dominant map
+# uncertainty axis for the 4D-lung site: sound speed and attenuation both vary
+# strongly with frequency and with inflation (respiratory phase). Verify against
+# real sources (Rueter et al., Ultrasonics; Dunn; Duck 1990) before quantitative
+# use. The point estimate in config/physical_constants.yaml (lung_aerated) sits
+# inside these ranges.
+lung_aerated:
+  provenance: provisional_unverified
+  sound_speed_m_s:
+    min: 300.0      # PROVISIONAL lower effective bound (foam regime skews far lower <10 kHz)
+    max: 1000.0     # PROVISIONAL upper effective bound (toward soft tissue as inflation drops)
+    note: "literature quotes ~25-70 m/s below 10 kHz; effective protoacoustic-band value is higher and uncertain"
+  density_kg_m3:
+    min: 300.0      # PROVISIONAL (~0.3 g/cm3, full inspiration)
+    max: 700.0      # PROVISIONAL (~0.7 g/cm3, reduced aeration / exhale)
+    note: "strongly inflation-dependent -> couples directly to respiratory phase"

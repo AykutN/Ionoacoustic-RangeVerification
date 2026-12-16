@@ -1,0 +1,7 @@
+# Homogeneous water box for the first slice. Bone/air fields intentionally absent (YAGNI).
+medium: water
+beam:
+  entry_x_m: 0.0256     # centered laterally (nx/2 * dx)
+  range_R0_m: 0.025     # 25 mm proton range, fits the domain
+  energy_MeV: 108.0     # informational; R0 taken directly for the slice
+  lateral_sigma_m: 0.0015

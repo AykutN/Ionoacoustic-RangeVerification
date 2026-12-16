@@ -1,0 +1,142 @@
+schema_version: 1
+subject: RIDER-1346917136
+base_physical_range_config: config/rider_physical_range.yaml
+artifact_root: scratchpad/rider_physical_range_v1
+
+evidence_freeze:
+  pulse:
+    estimator:
+      id: gaussian_3p7us
+      kind: gaussian_energy_deposition
+      fwhm_us: 3.7
+      doi: 10.1088/1361-6560/aa81f8
+    truth_cases:
+      - id: gaussian_3p1us
+        kind: gaussian_energy_deposition
+        fwhm_us: 3.1
+        doi: 10.1088/1361-6560/acd834
+      - id: gaussian_like_17us
+        kind: gaussian_energy_deposition
+        fwhm_us: 17.0
+        doi: 10.1118/1.4961120
+    truncate_sigma: 4.0
+  trigger_jitter:
+    status: evidence-blocked
+    reason: >
+      The verified primary studies report systematic trigger or acoustic-centre
+      offsets and total range scatter, but not a separable shot-to-shot timing
+      jitter distribution applicable to this RIDER acquisition.
+  detector:
+    id: ahmad_large_pzt_composite_acquisition
+    status: sourced_idealized_scenario
+    applicability: >
+      Idealized submerged large-PZT receiver from Ahmad, combined with the
+      explicitly reported Schauer acquisition sampling and analogue filters.
+      This is not a calibrated patient-contact RIDER detector.
+    aperture:
+      shape: circular
+      diameter_m: 0.05
+      response: spatial_average_over_face
+      directivity: induced_by_finite_aperture_spatial_average
+      doi: 10.1118/1.4929939
+    transfer_function:
+      kind: butterworth_bandpass
+      order: 1
+      center_frequency_hz: 70000.0
+      fractional_bandwidth: 1.0
+      low_cut_hz: 35000.0
+      high_cut_hz: 105000.0
+      doi: 10.1118/1.4929939
+    electronics:
+      high_pass_hz: 5000.0
+      low_pass_hz: 240000.0
+      sampling_period_s: 3.2e-8
+      adc_bits: 14
+      doi: 10.1088/1361-6560/acd834
+    noise_spectrum:
+      input_kind: gaussian_white_pressure_noise
+      thermal_density_pa_sqrt_hz: 2.7e-5
+      output_coloring: detector_and_electronics_transfer_function
+      doi: 10.1118/1.4929939
+    absolute_output_rms_pa:
+      primary: 0.027
+      sensitivity: [0.012, 0.028]
+      evidence:
+        - {value_pa: 0.027, doi: 10.1118/1.4961120, role: measured treatment-room noise}
+        - {range_pa: [0.012, 0.028], doi: 10.1118/1.4929939, role: calculated PZT thermal-noise range}
+  blocked_detector_branches:
+    - id: c305x_patient_contact
+      status: evidence-blocked
+      reason: >
+        DOI 10.1088/1361-6560/acd834 reports a measured total impulse response
+        as a figure, but no reproducible numerical response/directivity dataset
+        is available in the repository. No curve is digitized or invented.
+
+development:
+  truth_case_ids: [truth_e88p75, truth_e89p75]
+  noise_seeds: [2026071601, 2026071602]
+
+interpolation_bias:
+  independent_truth:
+    id: a1_interp_truth_e89p00
+    energy_mev: 89.00
+    seed: 890541
+  baseline_method: global_five_node_lagrange
+  candidate_method: nearest_three_node_local_quadratic
+  stop_after_first_coverage_failure: true
+  coverage_truth_case_ids: [truth_e88p75, a1_interp_truth_e89p00, truth_e89p75]
+  coverage_noise_seeds: [2026071701, 2026071702, 2026071703]
+
+signal_scale:
+  simulated_histories: 1000000
+  clinical_pulse_charge_pc: 2.0
+  elementary_charge_c: 1.602176634e-19
+  doi: 10.1088/1361-6560/aa81f8
+
+heldout_lockbox:
+  sealed_until: A1.8
+  cases:
+    - {id: heldout_e87p75, energy_mev: 87.75, seed: 877521}
+    - {id: heldout_e90p75, energy_mev: 90.75, seed: 907522}
+
+estimation:
+  averaging_counts: [1, 2, 4, 8, 16, 32, 64, 128, 256]
+  monte_carlo_repetitions: 400
+  bootstrap_repetitions: 2000
+  multistart_count: 5
+  max_function_evaluations: 30
+  random_seed: 2026071603
+  initial_range_fractions: [0.0, 0.25, 0.5, 0.75, 1.0]
+  amplitude_bounds: [0.0, 10.0]
+  worker_processes: 8
+
+pulse_mismatch:
+  nuisance_width_grid_us: [3.1, 3.7, 5.5, 8.0, 11.0, 14.0, 17.0]
+  truth_support_padding_samples: 4
+  timing_offset_bound_us: 2.4
+  timing_offset_doi: 10.1118/1.4961120
+  nuisance_starts:
+    width_us: [3.1, 17.0, 3.7, 10.0, 17.0]
+    timing_us: [0.0, 0.0, -1.0, 1.0, 0.0]
+
+joint_inversion:
+  matched_truth:
+    case_id: truth_e89p75
+    bone_speed_m_s: 3000.0
+    lung_speed_m_s: 593.5
+  mismatched_truth:
+    case_id: truth_e89p75
+    bone_speed_m_s: 3085.0
+    lung_speed_m_s: 588.0
+  bone_speed_nodes_m_s: [2400.0, 3000.0, 3200.0]
+  lung_speed_nodes_m_s: [450.0, 593.5, 750.0]
+  truth_pulse_ids: [gaussian_3p1us, gaussian_like_17us]
+
+gates:
+  clinical_tolerance_mm: 1.5
+  clinical_probability_min: 0.95
+  maximum_averaging_count: 256
+  nonconvergence_rate_max: 0.05
+  bound_sticking_rate_max: 0.05
+  interval_nominal_coverage: 0.95
+  interval_empirical_coverage_bounds: [0.90, 0.98]

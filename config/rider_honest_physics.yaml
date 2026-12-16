@@ -1,0 +1,80 @@
+schema_version: 1
+base_physical_range_config: config/rider_physical_range.yaml
+
+temporal_pulse:
+  kind: gaussian_energy_deposition
+  nominal_fwhm_us: 3.7
+  sensitivity_fwhm_us: [1.0, 3.7, 5.0, 10.0]
+  truncate_sigma: 4.0
+  alignment: centered_known_accelerator_trigger
+  evidence:
+    - {doi: 10.1118/1.4905047, role: clinical-energy Gaussian simulation}
+    - {doi: 10.1088/1361-6560/aa81f8, role: clinical synchrocyclotron measurement}
+
+m1_analysis:
+  snr_db: [20.0, 30.0, 40.0]
+  monte_carlo_repetitions: 400
+  bootstrap_repetitions: 2000
+  random_seed: 20260717
+  dominant_frequency_statistic: median_sensor_power_peak
+
+absolute_noise:
+  simulated_histories: 1000000
+  clinical_pulse_charge_pc: 2.0
+  elementary_charge_c: 1.602176634e-19
+  averaging_target_snr_db: [20.0, 30.0, 40.0]
+  detector_noise_amplitude_pa: [0.012, 0.027, 0.028]
+  evidence:
+    - doi: 10.1118/1.4961120
+      role: "27 mPa treatment-room noise and 5.2 mPa per 1e7 protons at 5 cm"
+    - doi: 10.1118/1.4929939
+      role: "12-28 mPa calculated transducer thermal-noise range at 70-380 kHz"
+    - doi: 10.1088/1361-6560/aa81f8
+      role: "2 pC, 3.7 us clinical synchrocyclotron pulse"
+  calculation_caveat: >
+    Published noise amplitudes are used as trace-domain noise standard deviations
+    for the averaging calculation because no patient-specific detector transfer
+    function or noise spectrum is available. Results are feasibility estimates,
+    not a calibrated RIDER acquisition prediction.
+
+delivery_scope:
+  mode: respiratory_gated_static_phase
+  averaging_policy: coherent_pulses_within_one_respiratory_gate
+  excluded_claim: ungated_or_motion_robust_range_verification
+  reason: >
+    RIDER provides a static CT and no patient-specific respiratory deformation
+    field. Motion blur is therefore not assigned an invented amplitude.
+
+mapping_uncertainty:
+  density_axis:
+    parameter: bone_density_scale
+    values: [0.9777777778, 1.0, 1.1666666667]
+    reference_density_kg_m3: 1800.0
+    source_density_kg_m3: [1760.0, 1800.0, 2100.0]
+    source: config/acoustic_uncertainty.yaml:bone_cortical.density_kg_m3
+    affects: [acoustic_propagation, p0_source]
+  gamma_axis:
+    parameter: bone_gamma_scale
+    values: [1.0, 16.4]
+    nominal_gamma: 0.20
+    measured_bone_gamma: 3.28
+    doi: 10.1002/mp.17575
+    caveat: "Chen measured a bone phantom; lung and soft tissue retain the provisional nominal because no verified primary band is available."
+    affects: [p0_source]
+  attenuation_scale_axis:
+    parameter: attenuation_alpha_scale
+    values: [0.7762237762, 1.0, 1.2237762238]
+    source_mean_db_cm_mhz: 1.43
+    source_sd_db_cm_mhz: 0.32
+    doi: 10.1016/j.ultrasmedbio.2020.01.031
+    caveat: "Human bulk chest-wall variability transferred as a global scale to the proxy tissue map."
+  attenuation_power_axis:
+    parameter: attenuation_power_y
+    values: [1.0, 1.45]
+    doi: 10.1016/j.ultrasmedbio.2020.01.031
+    role: "discrete linear-versus-power-law model-form check; not included as a seventh continuous FIM parameter"
+    solver_mode_y1: no_dispersion
+    solver_status: "blocked: production C++ 3D backend cannot honor alpha_mode=no_dispersion"
+  fim:
+    profile_global_amplitude: true
+    singular_value_relative_tolerance: 1.0e-8
